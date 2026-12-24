@@ -23,7 +23,7 @@
     }
     body {
       font-family: 'Nunito', sans-serif;
-      background: linear-gradient(135deg, #FFF6D6 0%, #E0F7FA 50%, #F3E8FF 100%);
+      background: radial-gradient(circle at 15% 20%, #FFE8A3 0%, #D9F9FF 45%, #F3E5FF 100%);
       color: #2D3748;
       margin: 0;
       padding: 0;
@@ -34,56 +34,66 @@
       font-family: 'Fredoka', sans-serif;
     }
     .app-shell {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       min-height: 100vh;
-      background: rgba(255, 253, 247, 0.96);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 60px rgba(45, 55, 72, 0.14);
+      background: rgba(255, 254, 249, 0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 64px rgba(45, 55, 72, 0.16);
       position: relative;
       display: flex;
       flex-direction: column;
     }
-    @media (min-width: 1000px) {
+    @media (min-width: 1020px) {
       .app-shell {
         min-height: calc(100vh - 32px);
         margin: 16px auto;
-        border-radius: 32px;
+        border-radius: 34px;
         border: 4px solid #FFFFFF;
       }
     }
     .btn-3d {
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.16), 0 10px 20px rgba(0,0,0,0.08);
     }
     .btn-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.16);
     }
     .card-25d {
-      background: #FFFFFF;
-      border-radius: 26px;
-      box-shadow: 0 10px 25px rgba(45, 55, 72, 0.08), inset 0 -4px 0 rgba(0,0,0,0.04);
-      border: 3px solid #FFF;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(45, 55, 72, 0.09), inset 0 -5px 0 rgba(0,0,0,0.05), inset 0 2px 0 rgba(255,255,255,0.9);
+      border: 3px solid #FFFFFF;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .card-25d:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+    }
+    .icon-3d-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.16));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .group:hover .icon-3d-wrap, .icon-3d-wrap:hover {
+      transform: scale(1.1) rotate(-3deg);
     }
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
     }
     .animate-float {
-      animation: floatSlow 3.2s ease-in-out infinite;
+      animation: floatSlow 3.4s ease-in-out infinite;
     }
     @keyframes popBounce {
-      0% { transform: scale(0.7); opacity: 0; }
+      0% { transform: scale(0.65); opacity: 0; }
       70% { transform: scale(1.12); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop {
-      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
     .balloon-breathe {
       transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -102,64 +112,68 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .swatch-active {
-      transform: scale(1.22);
-      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #FF9F1C;
+      transform: scale(1.25);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #FF9F1C, 0 6px 12px rgba(0,0,0,0.2);
     }
     .puzzle-tile {
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
     }
     .puzzle-tile.selected {
       transform: scale(0.93);
-      box-shadow: 0 0 0 4px #FF9F1C, 0 8px 20px rgba(255, 159, 28, 0.5);
+      box-shadow: 0 0 0 4px #FF9F1C, 0 10px 22px rgba(255, 159, 28, 0.55);
       z-index: 10;
     }
-    .hidden-obj-item {
+    .hidden-obj-btn {
+      position: absolute;
       cursor: pointer;
-      transition: transform 0.18s ease, filter 0.18s ease;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      filter: drop-shadow(0 6px 6px rgba(15, 23, 42, 0.28));
     }
-    .hidden-obj-item:hover {
-      transform: scale(1.14);
+    .hidden-obj-btn:hover {
+      transform: translate(-50%, -50%) scale(1.16);
     }
-    .hidden-obj-item.found {
+    .hidden-obj-btn.found {
       pointer-events: none;
-      opacity: 0.25;
-      transform: scale(0.75);
+      opacity: 0.22;
+      transform: translate(-50%, -50%) scale(0.75);
     }
   </style>
 </head>
 <body>
 
 <div class="app-shell">
-  <!-- TOP BAR -->
-  <header class="px-4 sm:px-6 py-3 flex items-center justify-between border-b-2 border-amber-100 bg-white/90 rounded-t-[28px] sticky top-0 z-30">
+  <!-- TOP BAR WITH CUSTOM 3D ICONS -->
+  <header class="px-4 sm:px-6 py-3 flex items-center justify-between border-b-2 border-amber-100 bg-white/95 rounded-t-[30px] sticky top-0 z-30">
     <div class="flex items-center gap-2.5">
-      <button id="btn-home-top" onclick="goScreen('home')" class="hidden w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center btn-3d text-xl" title="Beranda">
-        🏠
+      <button id="btn-home-top" onclick="goScreen('home')" class="hidden w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-100 to-amber-200 flex items-center justify-center btn-3d" title="Beranda">
+        <span class="icon-3d-wrap w-7 h-7" data-icon3d="home"></span>
       </button>
       <div class="flex items-center gap-2">
-        <span class="text-2xl">🌟</span>
+        <span class="icon-3d-wrap w-9 h-9" data-icon3d="star"></span>
         <div>
           <span class="font-display font-bold text-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 bg-clip-text text-transparent tracking-wide">BIMONA</span>
-          <span class="hidden sm:inline-block ml-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Bimo &amp; Bina Therapeutic Play</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 shadow-inner">Bimo &amp; Bina 3D Play</span>
         </div>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <button id="btn-sound" onclick="toggleSound()" class="w-10 h-10 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-700 font-bold flex items-center justify-center text-base" title="Efek Suara">
-        🔊
+      <button id="btn-sound" onclick="toggleSound()" class="w-10 h-10 rounded-2xl bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-200 flex items-center justify-center btn-3d" title="Efek Suara">
+        <span id="sound-icon-slot" class="icon-3d-wrap w-6 h-6" data-icon3d="soundOn"></span>
       </button>
-      <div id="star-badge" class="hidden sm:flex items-center gap-1.5 bg-yellow-100 border-2 border-yellow-300 px-3 py-1 rounded-full font-display font-bold text-amber-700 text-sm">
-        <span>⭐</span> <span id="star-count">0</span>
+      <div id="star-badge" class="hidden sm:flex items-center gap-1.5 bg-gradient-to-b from-yellow-100 to-amber-200 border-2 border-yellow-300 px-3 py-1 rounded-full font-display font-bold text-amber-800 text-sm shadow-sm">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="star"></span> <span id="star-count">0</span>
       </div>
-      <button onclick="openQrModal()" class="px-3 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs sm:text-sm flex items-center gap-1 btn-3d">
-        <span>📱</span> <span class="hidden sm:inline">QR Barcode</span><span class="sm:hidden">QR</span>
+      <button onclick="openQrModal()" class="px-3 py-2 rounded-2xl bg-gradient-to-b from-sky-100 to-sky-200 text-sky-900 font-bold text-xs sm:text-sm flex items-center gap-1.5 btn-3d">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="qr"></span> <span class="hidden sm:inline">QR Barcode</span><span class="sm:hidden">QR</span>
       </button>
-      <button onclick="openNurseModal()" class="px-3 py-2 rounded-2xl bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs sm:text-sm flex items-center gap-1 btn-3d">
-        <span>🩺</span> <span class="hidden sm:inline">Panduan &amp; KIAN</span><span class="sm:hidden">KIAN</span>
+      <button onclick="openNurseModal()" class="px-3 py-2 rounded-2xl bg-gradient-to-b from-purple-100 to-purple-200 text-purple-900 font-bold text-xs sm:text-sm flex items-center gap-1.5 btn-3d">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="medical"></span> <span class="hidden sm:inline">Panduan &amp; KIAN</span><span class="sm:hidden">KIAN</span>
       </button>
     </div>
   </header>
@@ -167,10 +181,12 @@
   <!-- SCREEN 1: SPLASH & ONBOARDING -->
   <section id="screen-onboarding" class="screen active p-5 sm:p-8 justify-between">
     <div class="max-w-2xl mx-auto w-full text-center space-y-5">
-      <div class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-200 via-yellow-200 to-teal-200 text-amber-900 font-bold text-xs sm:text-sm shadow-sm">
-        ✨ Sahabat Bermain Anak di Rumah Sakit ✨
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-200 via-yellow-200 to-teal-200 text-amber-950 font-bold text-xs sm:text-sm shadow-sm">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="sparkle"></span>
+        <span>Sahabat Bermain 3D Anak di Rumah Sakit</span>
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="sparkle"></span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-bold text-teal-700 leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-teal-700 leading-tight drop-shadow-sm">
         Selamat Datang di <span class="text-amber-500">BIMONA</span>
       </h1>
       <p class="text-slate-600 text-sm sm:text-lg font-semibold max-w-xl mx-auto leading-relaxed">
@@ -179,17 +195,17 @@
 
       <!-- Step 1: Pilih Karakter Utama (Bimo / Bina) -->
       <div class="card-25d p-5 text-left bg-gradient-to-br from-amber-50 to-orange-50">
-        <label class="block font-display font-bold text-lg text-amber-800 mb-3">1. Pilih Karakter Kamu:</label>
+        <label class="block font-display font-bold text-lg text-amber-800 mb-3">1. Pilih Karakter 3D Kamu:</label>
         <div class="grid grid-cols-2 gap-3.5">
           <button type="button" id="pick-hero-bimo" onclick="selectHero('bimo')" class="p-3.5 rounded-2xl border-4 border-teal-500 bg-white flex flex-col items-center gap-2 transition shadow-md">
-            <div id="avatar-preview-bimo" class="w-20 h-20"></div>
+            <div id="avatar-preview-bimo" class="w-24 h-24"></div>
             <div class="text-center">
               <div class="font-display font-bold text-lg text-teal-700">Bimo</div>
               <div class="text-xs font-bold text-slate-500">Jagoan Bintang (Cowok)</div>
             </div>
           </button>
           <button type="button" id="pick-hero-bina" onclick="selectHero('bina')" class="p-3.5 rounded-2xl border-4 border-transparent bg-white/80 hover:bg-white flex flex-col items-center gap-2 transition shadow-sm">
-            <div id="avatar-preview-bina" class="w-20 h-20"></div>
+            <div id="avatar-preview-bina" class="w-24 h-24"></div>
             <div class="text-center">
               <div class="font-display font-bold text-lg text-pink-600">Bina</div>
               <div class="text-xs font-bold text-slate-500">Putri Pelangi (Cewek)</div>
@@ -198,68 +214,75 @@
         </div>
       </div>
 
-      <!-- Step 2 & 3: Nama Panggilan & Sahabat Hewan -->
+      <!-- Step 2 & 3: Nama Panggilan & Sahabat Hewan 3D -->
       <div class="card-25d p-5 text-left bg-gradient-to-br from-teal-50 to-sky-50 space-y-4">
         <div>
           <label for="child-name-input" class="block font-display font-bold text-lg text-teal-800 mb-1.5">2. Siapa Nama Panggilanmu?</label>
-          <input id="child-name-input" type="text" placeholder="Tulis namamu di sini (contoh: Raka / Aisyah)..." class="w-full px-4 py-3 rounded-2xl border-2 border-teal-300 focus:border-amber-400 focus:outline-none text-base font-bold bg-white text-slate-700" />
+          <input id="child-name-input" type="text" placeholder="Tulis namamu di sini (contoh: Raka / Aisyah)..." class="w-full px-4 py-3 rounded-2xl border-2 border-teal-300 focus:border-amber-400 focus:outline-none text-base font-bold bg-white text-slate-700 shadow-inner" />
         </div>
 
         <div>
-          <label class="block font-display font-bold text-lg text-teal-800 mb-2">3. Pilih Sahabat Hewan Pendampingmu:</label>
+          <label class="block font-display font-bold text-lg text-teal-800 mb-2">3. Pilih Sahabat Hewan 3D Pendampingmu:</label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <button type="button" onclick="selectPet('kiko')" id="pet-btn-kiko" class="pet-btn p-3 rounded-2xl border-3 border-amber-400 bg-amber-50 flex flex-col items-center gap-1">
-              <span class="text-3xl">🐻</span>
+            <button type="button" onclick="selectPet('kiko')" id="pet-btn-kiko" class="pet-btn p-3 rounded-2xl border-3 border-amber-400 bg-amber-50 flex flex-col items-center gap-1.5 shadow-sm">
+              <div class="w-14 h-14 icon-3d-wrap" data-pet3d="kiko"></div>
               <span class="font-display font-bold text-sm text-amber-900">Kiko Beruang</span>
             </button>
-            <button type="button" onclick="selectPet('lulu')" id="pet-btn-lulu" class="pet-btn p-3 rounded-2xl border-3 border-transparent bg-white flex flex-col items-center gap-1">
-              <span class="text-3xl">🐰</span>
+            <button type="button" onclick="selectPet('lulu')" id="pet-btn-lulu" class="pet-btn p-3 rounded-2xl border-3 border-transparent bg-white flex flex-col items-center gap-1.5 shadow-sm">
+              <div class="w-14 h-14 icon-3d-wrap" data-pet3d="lulu"></div>
               <span class="font-display font-bold text-sm text-pink-800">Lulu Kelinci</span>
             </button>
-            <button type="button" onclick="selectPet('mochi')" id="pet-btn-mochi" class="pet-btn p-3 rounded-2xl border-3 border-transparent bg-white flex flex-col items-center gap-1">
-              <span class="text-3xl">🐱</span>
+            <button type="button" onclick="selectPet('mochi')" id="pet-btn-mochi" class="pet-btn p-3 rounded-2xl border-3 border-transparent bg-white flex flex-col items-center gap-1.5 shadow-sm">
+              <div class="w-14 h-14 icon-3d-wrap" data-pet3d="mochi"></div>
               <span class="font-display font-bold text-sm text-orange-800">Mochi Kucing</span>
             </button>
-            <button type="button" onclick="selectPet('pipi')" id="pet-btn-pipi" class="pet-btn p-3 rounded-2xl border-3 border-transparent bg-white flex flex-col items-center gap-1">
-              <span class="text-3xl">🐢</span>
+            <button type="button" onclick="selectPet('pipi')" id="pet-btn-pipi" class="pet-btn p-3 rounded-2xl border-3 border-transparent bg-white flex flex-col items-center gap-1.5 shadow-sm">
+              <div class="w-14 h-14 icon-3d-wrap" data-pet3d="pipi"></div>
               <span class="font-display font-bold text-sm text-emerald-800">Pipi Kura-kura</span>
             </button>
           </div>
         </div>
       </div>
 
-      <button onclick="startApp()" class="w-full py-4 rounded-3xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-white font-display font-bold text-xl sm:text-2xl btn-3d tracking-wide">
-        🚀 Ayo Mulai Bermain di BIMONA!
+      <button onclick="startApp()" class="w-full py-4 rounded-3xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-white font-display font-bold text-xl sm:text-2xl btn-3d tracking-wide flex items-center justify-center gap-3">
+        <span class="icon-3d-wrap w-8 h-8" data-icon3d="rocket"></span>
+        <span>Ayo Mulai Bermain di BIMONA!</span>
       </button>
     </div>
   </section>
 
   <!-- SCREEN 2: HOME DASHBOARD -->
   <section id="screen-home" class="screen p-5 sm:p-8 justify-between gap-6">
+    <!-- 2.5D Isometric Hero Banner -->
     <div class="card-25d p-5 sm:p-6 bg-gradient-to-r from-amber-100 via-yellow-50 to-teal-100 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
-      <div id="home-hero-art" class="w-32 h-32 sm:w-36 sm:h-36 flex-shrink-0 animate-float"></div>
+      <div class="flex items-end gap-1 flex-shrink-0 animate-float">
+        <div id="home-hero-art" class="w-32 h-32 sm:w-36 sm:h-36"></div>
+        <div id="home-pet-art" class="w-16 h-16 -ml-4 mb-1 icon-3d-wrap"></div>
+      </div>
       <div class="text-center sm:text-left flex-1 space-y-2">
-        <div class="inline-flex items-center gap-2 bg-white/90 px-3 py-1 rounded-full text-xs font-extrabold text-teal-700 shadow-sm">
-          <span id="home-pet-emoji">🐻</span> <span id="home-pet-label">Ditemani Kiko Beruang</span>
+        <div class="inline-flex items-center gap-2 bg-white/95 px-3.5 py-1 rounded-full text-xs font-extrabold text-teal-800 shadow-sm border border-teal-100">
+          <span class="icon-3d-wrap w-4 h-4" data-icon3d="sparkle"></span>
+          <span id="home-pet-label">Ditemani Kiko Beruang</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
-          Hai, <span id="display-child-name" class="text-amber-600">Sahabat</span>! 👋
+          Hai, <span id="display-child-name" class="text-amber-600">Sahabat</span>!
         </h2>
         <p class="text-slate-600 font-semibold text-sm sm:text-base">
-          Mau bercerita, baca petualangan, main game seru, atau bersantai di Pojok Tenang?
+          Mau bercerita, baca petualangan, main game 2.5D seru, atau bersantai di Pojok Tenang?
         </p>
         <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2">
-          <button onclick="goScreen('onboarding')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-600 border border-slate-200">
-            ✏️ Ganti Karakter / Teman
+          <button onclick="goScreen('onboarding')" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-slate-700 border border-amber-200 shadow-sm flex items-center gap-1.5">
+            <span class="icon-3d-wrap w-4 h-4" data-icon3d="palette"></span> Ganti Karakter / Teman
           </button>
         </div>
       </div>
     </div>
 
+    <!-- 4 Main 3D Menu Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 flex-1">
-      <button onclick="goScreen('emotion')" class="card-25d p-5 bg-gradient-to-br from-pink-100 to-rose-50 text-left flex items-center gap-4 btn-3d group">
-        <div class="w-16 h-16 rounded-2xl bg-pink-400 text-white flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
-          💖
+      <button onclick="goScreen('emotion')" class="card-25d p-5 bg-gradient-to-br from-pink-100 via-rose-50 to-white text-left flex items-center gap-4 btn-3d group">
+        <div class="w-18 h-18 rounded-3xl bg-gradient-to-b from-pink-400 to-rose-500 p-3 flex items-center justify-center shadow-inner">
+          <span class="icon-3d-wrap w-12 h-12" data-icon3d="heart"></span>
         </div>
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-pink-600">Ekspresi Hati</span>
@@ -268,74 +291,78 @@
         </div>
       </button>
 
-      <button onclick="goScreen('story')" class="card-25d p-5 bg-gradient-to-br from-amber-100 to-yellow-50 text-left flex items-center gap-4 btn-3d group">
-        <div class="w-16 h-16 rounded-2xl bg-amber-400 text-white flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
-          📖
+      <button onclick="goScreen('story')" class="card-25d p-5 bg-gradient-to-br from-amber-100 via-yellow-50 to-white text-left flex items-center gap-4 btn-3d group">
+        <div class="w-18 h-18 rounded-3xl bg-gradient-to-b from-amber-400 to-orange-500 p-3 flex items-center justify-center shadow-inner">
+          <span class="icon-3d-wrap w-12 h-12" data-icon3d="book"></span>
         </div>
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Petualangan Seru</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Petualangan 2.5D</span>
           <h3 id="card-story-title" class="text-xl sm:text-2xl font-bold text-slate-800">Cerita Bimo</h3>
           <p class="text-xs sm:text-sm text-slate-600 font-semibold">Kisah seru di Ruang Bintang rumah sakit</p>
         </div>
       </button>
 
-      <button onclick="goScreen('games')" class="card-25d p-5 bg-gradient-to-br from-teal-100 to-emerald-50 text-left flex items-center gap-4 btn-3d group">
-        <div class="w-16 h-16 rounded-2xl bg-teal-500 text-white flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
-          🎮
+      <button onclick="goScreen('games')" class="card-25d p-5 bg-gradient-to-br from-teal-100 via-emerald-50 to-white text-left flex items-center gap-4 btn-3d group">
+        <div class="w-18 h-18 rounded-3xl bg-gradient-to-b from-teal-400 to-emerald-600 p-3 flex items-center justify-center shadow-inner">
+          <span class="icon-3d-wrap w-12 h-12" data-icon3d="gamepad"></span>
         </div>
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700">3 Permainan Interaktif</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700">3 Permainan 2.5D</span>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-800">Permainan Seru</h3>
           <p class="text-xs sm:text-sm text-slate-600 font-semibold">Puzzle, Mewarnai &amp; Cari Benda Ajaib</p>
         </div>
       </button>
 
-      <button onclick="goScreen('calm')" class="card-25d p-5 bg-gradient-to-br from-purple-100 to-indigo-50 text-left flex items-center gap-4 btn-3d group">
-        <div class="w-16 h-16 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition">
-          🎈
+      <button onclick="goScreen('calm')" class="card-25d p-5 bg-gradient-to-br from-purple-100 via-indigo-50 to-white text-left flex items-center gap-4 btn-3d group">
+        <div class="w-18 h-18 rounded-3xl bg-gradient-to-b from-purple-400 to-indigo-600 p-3 flex items-center justify-center shadow-inner">
+          <span class="icon-3d-wrap w-12 h-12" data-icon3d="balloon"></span>
         </div>
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">Relaksasi</span>
           <h3 class="text-xl sm:text-2xl font-bold text-slate-800">Pojok Tenang</h3>
-          <p class="text-xs sm:text-sm text-slate-600 font-semibold">Tiup Balon Pelangi &amp; napas perlahan</p>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">Tiup Balon Pelangi 3D &amp; napas perlahan</p>
         </div>
       </button>
     </div>
   </section>
 
-  <!-- SCREEN 3: PERASAANKU -->
+  <!-- SCREEN 3: PERASAANKU (3D EMOTION ICONS) -->
   <section id="screen-emotion" class="screen p-5 sm:p-8 space-y-5">
     <div class="flex items-center justify-between">
-      <button onclick="goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d">⬅ Kembali</button>
-      <h2 class="text-2xl sm:text-3xl font-bold text-pink-600">💖 Perasaanku Hari Ini</h2>
+      <button onclick="goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d flex items-center gap-1.5">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="back"></span> Kembali
+      </button>
+      <h2 class="text-2xl sm:text-3xl font-bold text-pink-600 flex items-center gap-2">
+        <span class="icon-3d-wrap w-8 h-8" data-icon3d="heart"></span> Perasaanku Hari Ini
+      </h2>
       <div class="w-16"></div>
     </div>
 
     <div class="card-25d p-5 sm:p-6 bg-white space-y-5">
       <p class="text-center font-bold text-slate-700 text-base sm:text-lg">
-        Pilih gambar yang paling mirip dengan perasaanmu sekarang:
+        Pilih karakter emosi 3D yang paling mirip dengan perasaanmu sekarang:
       </p>
 
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <button onclick="chooseEmotion('Senang', '😊', 'Wah, ikut senang mendengarnya! Energi ceriamu menular ke seluruh Ruang Bintang!')" class="emotion-card p-3.5 rounded-2xl bg-yellow-50 border-3 border-yellow-300 hover:scale-105 transition flex flex-col items-center gap-1.5">
-          <span class="text-4xl">😊</span>
-          <span class="font-display font-bold text-amber-800">Senang</span>
+        <button onclick="chooseEmotion('Senang', 'Wah, ikut senang mendengarnya! Energi ceriamu menular ke seluruh Ruang Bintang!')" class="emotion-card p-3.5 rounded-3xl bg-gradient-to-b from-yellow-50 to-amber-100 border-3 border-yellow-300 hover:scale-105 transition flex flex-col items-center gap-2 shadow-sm">
+          <div class="w-16 h-16 icon-3d-wrap" data-emotion3d="happy"></div>
+          <span class="font-display font-bold text-amber-900">Senang</span>
         </button>
-        <button onclick="chooseEmotion('Takut', '😨', 'Tidak apa-apa merasa takut. Wajar kok kalau ruang tindakan terasa asing. Sahabatmu dan Kak Perawat siap menemanimu!')" class="emotion-card p-3.5 rounded-2xl bg-purple-50 border-3 border-purple-300 hover:scale-105 transition flex flex-col items-center gap-1.5">
-          <span class="text-4xl">😨</span>
-          <span class="font-display font-bold text-purple-800">Takut</span>
+        <button onclick="chooseEmotion('Takut', 'Tidak apa-apa merasa takut. Wajar kok kalau ruang tindakan terasa asing. Sahabatmu dan Kak Perawat siap menemanimu!')" class="emotion-card p-3.5 rounded-3xl bg-gradient-to-b from-purple-50 to-purple-100 border-3 border-purple-300 hover:scale-105 transition flex flex-col items-center gap-2 shadow-sm">
+          <div class="w-16 h-16 icon-3d-wrap" data-emotion3d="scared"></div>
+          <span class="font-display font-bold text-purple-900">Takut</span>
         </button>
-        <button onclick="chooseEmotion('Sedih', '😢', 'Kalau ingin menangis atau dipeluk, boleh banget. Kamu tidak sendirian di sini, semua sayang padamu.')" class="emotion-card p-3.5 rounded-2xl bg-sky-50 border-3 border-sky-300 hover:scale-105 transition flex flex-col items-center gap-1.5">
-          <span class="text-4xl">😢</span>
-          <span class="font-display font-bold text-sky-800">Sedih</span>
+        <button onclick="chooseEmotion('Sedih', 'Kalau ingin menangis atau dipeluk, boleh banget. Kamu tidak sendirian di sini, semua sayang padamu.')" class="emotion-card p-3.5 rounded-3xl bg-gradient-to-b from-sky-50 to-sky-100 border-3 border-sky-300 hover:scale-105 transition flex flex-col items-center gap-2 shadow-sm">
+          <div class="w-16 h-16 icon-3d-wrap" data-emotion3d="sad"></div>
+          <span class="font-display font-bold text-sky-900">Sedih</span>
         </button>
-        <button onclick="chooseEmotion('Bosan', '🥱', 'Menunggu memang bikin bosan ya! Yuk main Puzzle, Mewarnai, atau Cari Benda Ajaib biar seru!')" class="emotion-card p-3.5 rounded-2xl bg-emerald-50 border-3 border-emerald-300 hover:scale-105 transition flex flex-col items-center gap-1.5">
-          <span class="text-4xl">🥱</span>
-          <span class="font-display font-bold text-emerald-800">Bosan</span>
+        <button onclick="chooseEmotion('Bosan', 'Menunggu memang bikin bosan ya! Yuk main Puzzle, Mewarnai, atau Cari Benda Ajaib biar seru!')" class="emotion-card p-3.5 rounded-3xl bg-gradient-to-b from-emerald-50 to-emerald-100 border-3 border-emerald-300 hover:scale-105 transition flex flex-col items-center gap-2 shadow-sm">
+          <div class="w-16 h-16 icon-3d-wrap" data-emotion3d="bored"></div>
+          <span class="font-display font-bold text-emerald-900">Bosan</span>
         </button>
-        <button onclick="chooseEmotion('Marah', '😠', 'Rasa kesal atau marah itu manusiawi. Yuk tarik napas balon pelangi pelan-pelan supaya hatimu lebih lega.')" class="emotion-card p-3.5 rounded-2xl bg-rose-50 border-3 border-rose-300 hover:scale-105 transition flex flex-col items-center gap-1.5 col-span-2 sm:col-span-1">
-          <span class="text-4xl">😠</span>
-          <span class="font-display font-bold text-rose-800">Marah</span>
+        <button onclick="chooseEmotion('Marah', 'Rasa kesal atau marah itu manusiawi. Yuk tarik napas balon pelangi pelan-pelan supaya hatimu lebih lega.')" class="emotion-card p-3.5 rounded-3xl bg-gradient-to-b from-rose-50 to-rose-100 border-3 border-rose-300 hover:scale-105 transition flex flex-col items-center gap-2 col-span-2 sm:col-span-1 shadow-sm">
+          <div class="w-16 h-16 icon-3d-wrap" data-emotion3d="angry"></div>
+          <span class="font-display font-bold text-rose-900">Marah</span>
         </button>
       </div>
 
@@ -343,11 +370,21 @@
         <div>
           <p class="font-bold text-slate-700 mb-2">Apa yang membuatmu merasa begitu? (Boleh pilih lebih dari satu)</p>
           <div class="flex flex-wrap gap-2">
-            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">💉 Takut jarum / infus</button>
-            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">🏡 Kangen rumah &amp; teman</button>
-            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">⏳ Lama menunggu</button>
-            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">🤢 Badan terasa lemas</button>
-            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">🎮 Ingin main &amp; bercerita</button>
+            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span class="icon-3d-wrap w-4 h-4" data-icon3d="medical"></span> Takut jarum / infus
+            </button>
+            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span class="icon-3d-wrap w-4 h-4" data-icon3d="home"></span> Kangen rumah &amp; teman
+            </button>
+            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span class="icon-3d-wrap w-4 h-4" data-icon3d="clock"></span> Lama menunggu
+            </button>
+            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span class="icon-3d-wrap w-4 h-4" data-icon3d="heart"></span> Badan terasa lemas
+            </button>
+            <button onclick="toggleReason(this)" class="reason-chip px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span class="icon-3d-wrap w-4 h-4" data-icon3d="gamepad"></span> Ingin main &amp; bercerita
+            </button>
           </div>
         </div>
 
@@ -362,16 +399,20 @@
     </div>
   </section>
 
-  <!-- SCREEN 4: CERITA INTERAKTIF -->
+  <!-- SCREEN 4: CERITA INTERAKTIF 2.5D -->
   <section id="screen-story" class="screen p-5 sm:p-8 space-y-4">
     <div class="flex items-center justify-between">
-      <button onclick="goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d">⬅ Kembali</button>
-      <h2 id="story-header-title" class="text-xl sm:text-3xl font-bold text-amber-600 text-center">📖 Petualangan di Ruang Bintang</h2>
+      <button onclick="goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d flex items-center gap-1.5">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="back"></span> Kembali
+      </button>
+      <h2 id="story-header-title" class="text-xl sm:text-3xl font-bold text-amber-600 text-center">Petualangan di Ruang Bintang</h2>
       <span id="story-page-indicator" class="px-3 py-1 rounded-full bg-amber-100 font-bold text-amber-800 text-xs sm:text-sm">1 / 6</span>
     </div>
 
     <div class="card-25d overflow-hidden bg-white flex-1 flex flex-col">
-      <div id="story-scene-illustration" class="w-full h-56 sm:h-72 bg-gradient-to-b from-sky-100 to-amber-50 relative flex items-center justify-center overflow-hidden border-b-4 border-amber-100">
+      <!-- 2.5D Layered Diorama Canvas -->
+      <div class="w-full bg-sky-100 relative border-b-4 border-amber-100 flex justify-center">
+        <canvas id="story-diorama-canvas" width="760" height="310" class="w-full h-56 sm:h-72 object-cover"></canvas>
       </div>
 
       <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -383,9 +424,15 @@
         <div id="story-interactive-box" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-2.5">
           <p class="font-display font-bold text-amber-900 text-sm sm:text-base">Pilih cara yang membuatmu paling nyaman:</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button onclick="storyChoice('Memeluk boneka kesayangan erat-erat')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-xs sm:text-sm text-slate-700">🧸 Peluk Sahabat Hewan</button>
-            <button onclick="storyChoice('Menggenggam tangan Ayah/Ibu atau Kak Perawat')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-xs sm:text-sm text-slate-700">🤝 Genggam Tangan Pendamping</button>
-            <button onclick="storyChoice('Tarik napas pelan sambil melihat bintang')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-xs sm:text-sm text-slate-700">🌬️ Tarik Napas Pelan</button>
+            <button onclick="storyChoice('Memeluk sahabat hewan kesayangan erat-erat')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-xs sm:text-sm text-slate-700 flex items-center justify-center gap-2">
+              <span class="icon-3d-wrap w-5 h-5" data-icon3d="heart"></span> Peluk Sahabat Hewan
+            </button>
+            <button onclick="storyChoice('Menggenggam tangan Ayah/Ibu atau Kak Perawat')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-xs sm:text-sm text-slate-700 flex items-center justify-center gap-2">
+              <span class="icon-3d-wrap w-5 h-5" data-icon3d="star"></span> Genggam Tangan Pendamping
+            </button>
+            <button onclick="storyChoice('Tarik napas pelan sambil melihat bintang')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border-2 border-amber-300 font-bold text-xs sm:text-sm text-slate-700 flex items-center justify-center gap-2">
+              <span class="icon-3d-wrap w-5 h-5" data-icon3d="balloon"></span> Tarik Napas Pelan
+            </button>
           </div>
           <p id="story-choice-feedback" class="hidden text-teal-700 font-extrabold text-sm pt-1"></p>
         </div>
@@ -402,107 +449,119 @@
     </div>
   </section>
 
-  <!-- SCREEN 5: PERMAINAN SERU (PUZZLE, MEWARNAI & MENCARI OBJEK) -->
+  <!-- SCREEN 5: PERMAINAN SERU 2.5D -->
   <section id="screen-games" class="screen p-4 sm:p-7 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <button onclick="goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d text-sm">⬅ Kembali</button>
+      <button onclick="goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d text-sm flex items-center gap-1.5">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="back"></span> Kembali
+      </button>
 
-      <!-- 3 Game Mode Tabs -->
+      <!-- 3 Game Mode Tabs with 3D Icons -->
       <div class="flex bg-white p-1.5 rounded-2xl shadow-sm border-2 border-teal-100 gap-1 overflow-x-auto">
-        <button id="tab-puzzle" onclick="switchGameTab('puzzle')" class="px-3.5 py-2 rounded-xl bg-teal-500 text-white font-display font-bold text-xs sm:text-sm transition whitespace-nowrap">
-          🧩 Susun Gambar
+        <button id="tab-puzzle" onclick="switchGameTab('puzzle')" class="px-3.5 py-2 rounded-xl bg-teal-500 text-white font-display font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5">
+          <span class="icon-3d-wrap w-5 h-5" data-icon3d="puzzle"></span> Susun Gambar
         </button>
-        <button id="tab-coloring" onclick="switchGameTab('coloring')" class="px-3.5 py-2 rounded-xl text-slate-600 font-display font-bold text-xs sm:text-sm transition whitespace-nowrap">
-          🎨 Mewarnai Ceria
+        <button id="tab-coloring" onclick="switchGameTab('coloring')" class="px-3.5 py-2 rounded-xl text-slate-600 font-display font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5">
+          <span class="icon-3d-wrap w-5 h-5" data-icon3d="palette"></span> Mewarnai Ceria
         </button>
-        <button id="tab-hidden" onclick="switchGameTab('hidden')" class="px-3.5 py-2 rounded-xl text-slate-600 font-display font-bold text-xs sm:text-sm transition whitespace-nowrap">
-          🔍 Cari Benda
+        <button id="tab-hidden" onclick="switchGameTab('hidden')" class="px-3.5 py-2 rounded-xl text-slate-600 font-display font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5">
+          <span class="icon-3d-wrap w-5 h-5" data-icon3d="search"></span> Cari Benda
         </button>
       </div>
       <div class="w-8 hidden md:block"></div>
     </div>
 
-    <!-- GAME A: UPGRADED 2.5D PUZZLE WITH HINT & STEP COUNTER -->
+    <!-- GAME A: 2.5D ILLUSTRATED PUZZLE -->
     <div id="game-puzzle-view" class="card-25d p-5 bg-white space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="font-display font-bold text-xl text-teal-700">Susun Gambar Petualangan</h3>
+          <h3 class="font-display font-bold text-xl text-teal-700">Susun Gambar Dunia 2.5D</h3>
           <p class="text-xs sm:text-sm text-slate-500 font-semibold">Ketuk 2 kotak gambar untuk menukar posisinya (tanpa batas waktu!)</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="puzzle-theme-select" onchange="initPuzzle()" class="px-3 py-2 rounded-xl border-2 border-teal-200 font-bold text-xs sm:text-sm bg-teal-50 text-teal-900">
-            <option value="playground">🌈 Taman Pelangi</option>
-            <option value="clouds">🎈 Awan Balon Ajaib</option>
-            <option value="rocket">🚀 Roket Antariksa</option>
-            <option value="ocean">🐠 Istana Bawah Laut</option>
+            <option value="playground">Taman Pelangi 2.5D</option>
+            <option value="clouds">Istana Awan Balon</option>
+            <option value="rocket">Petualangan Roket</option>
+            <option value="ocean">Taman Bawah Laut</option>
           </select>
           <select id="puzzle-size-select" onchange="initPuzzle()" class="px-3 py-2 rounded-xl border-2 border-amber-200 font-bold text-xs sm:text-sm bg-amber-50 text-amber-900">
             <option value="2">Mudah (2×2)</option>
             <option value="3" selected>Seru (3×3)</option>
           </select>
-          <button onclick="usePuzzleHint()" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm btn-3d" title="Bantu susun 1 keping">💡 Bantuan</button>
-          <button onclick="initPuzzle()" class="px-3 py-2 rounded-xl bg-amber-400 text-white font-bold text-xs sm:text-sm btn-3d">🔄 Acak</button>
+          <button onclick="usePuzzleHint()" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-900 font-bold text-xs sm:text-sm btn-3d flex items-center gap-1">
+            <span class="icon-3d-wrap w-4 h-4" data-icon3d="bulb"></span> Bantuan
+          </button>
+          <button onclick="initPuzzle()" class="px-3 py-2 rounded-xl bg-amber-400 text-white font-bold text-xs sm:text-sm btn-3d flex items-center gap-1">
+            <span class="icon-3d-wrap w-4 h-4" data-icon3d="refresh"></span> Acak
+          </button>
         </div>
       </div>
 
       <div class="flex flex-col md:flex-row items-center justify-center gap-6 py-2">
-        <div id="puzzle-board" class="grid gap-1.5 bg-amber-100 p-2.5 rounded-2xl shadow-inner border-4 border-amber-200" style="width: 306px; height: 306px;"></div>
+        <div id="puzzle-board" class="grid gap-1.5 bg-gradient-to-b from-amber-100 to-orange-100 p-2.5 rounded-3xl shadow-inner border-4 border-amber-200" style="width: 308px; height: 308px;"></div>
         <div class="text-center space-y-2.5">
           <div class="text-xs font-extrabold uppercase text-slate-400">Contoh Gambar Utuh</div>
-          <canvas id="puzzle-reference-canvas" width="144" height="144" class="rounded-2xl border-4 border-white shadow-md mx-auto"></canvas>
+          <canvas id="puzzle-reference-canvas" width="150" height="150" class="rounded-2xl border-4 border-white shadow-lg mx-auto"></canvas>
           <div class="text-xs font-bold text-slate-500">Langkah: <span id="puzzle-moves" class="text-teal-700 font-extrabold">0</span></div>
           <div id="puzzle-win-banner" class="hidden p-3 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-display font-bold text-sm animate-pop">
-            🎉 Hebat! Gambar tersusun sempurna! +2 Bintang!
+            Hebat! Gambar 2.5D tersusun sempurna! +2 Bintang!
           </div>
         </div>
       </div>
     </div>
 
-    <!-- GAME B: UPGRADED TAP-TO-FILL COLORING STUDIO -->
+    <!-- GAME B: 2.5D TAP-TO-FILL COLORING STUDIO -->
     <div id="game-coloring-view" class="hidden card-25d p-5 bg-white space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="font-display font-bold text-xl text-pink-600">Studio Mewarnai Ceria</h3>
-          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Pilih warna &amp; gambar kesukaanmu, lalu ketuk area gambarnya!</p>
+          <h3 class="font-display font-bold text-xl text-pink-600">Studio Mewarnai 2.5D Ceria</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Pilih warna &amp; ilustrasi 2.5D kesukaanmu, lalu ketuk bagian gambarnya!</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="coloring-template-select" onchange="loadColoringTemplate()" class="px-3 py-2 rounded-xl border-2 border-pink-200 font-bold text-xs sm:text-sm bg-pink-50 text-pink-900">
-            <option value="hero">🦸 Karakter Bimo/Bina</option>
-            <option value="bear">🐻 Sahabat Beruang</option>
-            <option value="rocket">🚀 Roket Bintang</option>
-            <option value="rainbow">🌈 Pelangi &amp; Kupu-kupu</option>
-            <option value="castle">🏰 Kastil Awan</option>
+            <option value="hero">Karakter Bimo / Bina</option>
+            <option value="bear">Sahabat Beruang Kiko</option>
+            <option value="rocket">Roket Bintang 2.5D</option>
+            <option value="rainbow">Pelangi &amp; Awan Ceria</option>
+            <option value="castle">Kastil Awan Impian</option>
           </select>
-          <button onclick="undoColoring()" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm btn-3d">↩ Batal</button>
-          <button onclick="downloadColoringArt()" class="px-3 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm btn-3d">💾 Simpan</button>
-          <button onclick="loadColoringTemplate()" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 font-bold text-xs sm:text-sm btn-3d">🧹 Bersihkan</button>
+          <button onclick="undoColoring()" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-900 font-bold text-xs sm:text-sm btn-3d">↩ Batal</button>
+          <button onclick="downloadColoringArt()" class="px-3 py-2 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-xs sm:text-sm btn-3d flex items-center gap-1">
+            <span class="icon-3d-wrap w-4 h-4" data-icon3d="save"></span> Simpan
+          </button>
+          <button onclick="loadColoringTemplate()" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-900 font-bold text-xs sm:text-sm btn-3d">Bersihkan</button>
         </div>
       </div>
 
       <!-- 16 Vibrant Colors Palette -->
       <div id="color-palette" class="flex flex-wrap justify-center gap-2 py-1"></div>
 
-      <!-- SVG Coloring Canvas -->
-      <div class="flex justify-center bg-gradient-to-b from-amber-50 to-sky-50 rounded-3xl p-4 border-3 border-amber-100">
+      <!-- 2.5D Shaded SVG Coloring Canvas -->
+      <div class="flex justify-center bg-gradient-to-b from-amber-50 via-sky-50 to-purple-50 rounded-3xl p-4 border-3 border-amber-100 shadow-inner">
         <div id="coloring-svg-container" class="w-full max-w-xs sm:max-w-sm"></div>
       </div>
     </div>
 
-    <!-- GAME C: MENCARI OBJEK TERSEMBUNYI (HIDDEN OBJECT ADVENTURE) -->
+    <!-- GAME C: 2.5D HIDDEN OBJECT ADVENTURE -->
     <div id="game-hidden-view" class="hidden card-25d p-5 bg-white space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="font-display font-bold text-xl text-indigo-600">Cari Benda Ajaib! 🔍</h3>
-          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Temukan dan ketuk semua benda yang ada di daftar di bawah ini!</p>
+          <h3 class="font-display font-bold text-xl text-indigo-600">Cari Benda Ajaib 2.5D!</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Temukan dan ketuk semua aset benda 2.5D tersembunyi di dalam latar cerita!</p>
         </div>
         <div class="flex items-center gap-2">
           <select id="hidden-scene-select" onchange="initHiddenGame()" class="px-3 py-2 rounded-xl border-2 border-indigo-200 font-bold text-xs sm:text-sm bg-indigo-50 text-indigo-900">
-            <option value="starroom">🏥 Ruang Bintang Ceria</option>
-            <option value="park">🌳 Taman Bermain Pelangi</option>
-            <option value="space">🪐 Petualangan Luar Angkasa</option>
+            <option value="starroom">Ruang Bintang Ceria</option>
+            <option value="park">Taman Bermain Pelangi</option>
+            <option value="space">Petualangan Luar Angkasa</option>
           </select>
-          <button onclick="hintHiddenObject()" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm btn-3d">💡 Petunjuk</button>
-          <button onclick="initHiddenGame()" class="px-3 py-2 rounded-xl bg-indigo-500 text-white font-bold text-xs sm:text-sm btn-3d">🔄 Main Lagi</button>
+          <button onclick="hintHiddenObject()" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm btn-3d flex items-center gap-1">
+            <span class="icon-3d-wrap w-4 h-4" data-icon3d="bulb"></span> Petunjuk
+          </button>
+          <button onclick="initHiddenGame()" class="px-3 py-2 rounded-xl bg-indigo-500 text-white font-bold text-xs sm:text-sm btn-3d flex items-center gap-1">
+            <span class="icon-3d-wrap w-4 h-4" data-icon3d="refresh"></span> Main Lagi
+          </button>
         </div>
       </div>
 
@@ -510,12 +569,14 @@
       <div id="hidden-target-list" class="flex flex-wrap items-center justify-center gap-2.5 bg-indigo-50/80 p-3 rounded-2xl border-2 border-indigo-100">
       </div>
 
-      <!-- Interactive Playfield Scene -->
-      <div id="hidden-scene-board" class="relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-indigo-200 shadow-inner select-none">
+      <!-- 2.5D Interactive Playfield Scene with Custom Vector Diorama Background & 2.5D Asset Props -->
+      <div id="hidden-scene-board" class="relative w-full h-80 sm:h-96 rounded-3xl overflow-hidden border-4 border-indigo-200 shadow-lg select-none">
+        <canvas id="hidden-bg-canvas" width="840" height="420" class="w-full h-full object-cover block"></canvas>
+        <div id="hidden-items-layer" class="absolute inset-0"></div>
       </div>
 
       <div id="hidden-win-banner" class="hidden p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-display font-bold text-center text-base animate-pop">
-        🎉 Luar Biasa! Semua benda tersembunyi berhasil kamu temukan! +2 Bintang!
+        Luar Biasa! Semua benda 2.5D berhasil kamu temukan! +2 Bintang!
       </div>
     </div>
   </section>
@@ -523,23 +584,27 @@
   <!-- SCREEN 6: POJOK TENANG -->
   <section id="screen-calm" class="screen p-5 sm:p-8 space-y-5">
     <div class="flex items-center justify-between">
-      <button onclick="stopBreathing(); goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d">⬅ Kembali</button>
-      <h2 class="text-2xl sm:text-3xl font-bold text-purple-700">🎈 Pojok Tenang</h2>
+      <button onclick="stopBreathing(); goScreen('home')" class="px-4 py-2 rounded-2xl bg-amber-100 text-amber-800 font-bold btn-3d flex items-center gap-1.5">
+        <span class="icon-3d-wrap w-5 h-5" data-icon3d="back"></span> Kembali
+      </button>
+      <h2 class="text-2xl sm:text-3xl font-bold text-purple-700 flex items-center gap-2">
+        <span class="icon-3d-wrap w-8 h-8" data-icon3d="balloon"></span> Pojok Tenang
+      </h2>
       <div class="w-16"></div>
     </div>
 
     <div class="card-25d p-6 bg-gradient-to-b from-indigo-900 via-purple-900 to-indigo-800 text-white text-center space-y-5 relative overflow-hidden">
       <div class="space-y-1 relative z-10">
-        <h3 class="font-display font-bold text-2xl text-amber-300">Napas Balon Pelangi Ajaib</h3>
+        <h3 class="font-display font-bold text-2xl text-amber-300">Napas Balon Pelangi 3D</h3>
         <p class="text-indigo-200 text-sm sm:text-base font-semibold">Ikuti gerakan balon cahaya bersama sahabatmu agar tubuh terasa rileks</p>
       </div>
 
       <div class="h-64 flex flex-col items-center justify-center relative z-10">
-        <div id="magic-balloon" class="balloon-breathe w-32 h-32 rounded-full bg-gradient-to-tr from-pink-400 via-amber-300 to-teal-300 shadow-[0_0_40px_rgba(255,215,0,0.6)] flex items-center justify-center relative">
-          <div class="w-8 h-8 rounded-full bg-white/40 absolute top-5 left-6"></div>
-          <span class="text-4xl" id="calm-center-emoji">😌</span>
+        <div id="magic-balloon" class="balloon-breathe w-36 h-36 rounded-full bg-gradient-to-tr from-pink-500 via-amber-300 to-teal-300 shadow-[0_14px_45px_rgba(255,215,0,0.65),inset_0_-10px_20px_rgba(0,0,0,0.25),inset_0_8px_16px_rgba(255,255,255,0.75)] flex items-center justify-center relative">
+          <div class="w-10 h-6 rounded-full bg-white/55 absolute top-5 left-6 -rotate-25"></div>
+          <div id="calm-center-face" class="w-16 h-16 icon-3d-wrap" data-emotion3d="happy"></div>
         </div>
-        <div class="w-1 h-12 bg-white/50 rounded-full"></div>
+        <div class="w-1.5 h-12 bg-white/50 rounded-full"></div>
       </div>
 
       <div class="space-y-3 relative z-10">
@@ -547,7 +612,7 @@
           Siap meniup balon pelangi?
         </div>
         <button id="btn-toggle-breath" onclick="toggleBreathing()" class="px-8 py-4 rounded-3xl bg-gradient-to-r from-teal-400 to-emerald-500 text-white font-display font-bold text-lg sm:text-xl btn-3d">
-          ▶ Mulai Latihan Napas
+          Mulai Latihan Napas
         </button>
       </div>
     </div>
@@ -558,7 +623,9 @@
 <div id="modal-qr" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
   <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-4 border-sky-200">
     <div class="flex items-center justify-between">
-      <h3 class="font-display font-bold text-xl text-sky-800">📱 QR Barcode Aplikasi BIMONA</h3>
+      <h3 class="font-display font-bold text-xl text-sky-800 flex items-center gap-2">
+        <span class="icon-3d-wrap w-6 h-6" data-icon3d="qr"></span> QR Barcode BIMONA
+      </h3>
       <button onclick="closeQrModal()" class="w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
     </div>
     <p class="text-xs sm:text-sm text-slate-600 font-semibold">
@@ -569,11 +636,11 @@
       <div id="qr-url-text" class="text-[11px] font-mono text-slate-500 break-all max-w-full"></div>
     </div>
     <div class="flex gap-2.5">
-      <button onclick="downloadQrPng()" class="flex-1 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold text-sm btn-3d">
-        💾 Simpan Gambar QR (PNG)
+      <button onclick="downloadQrPng()" class="flex-1 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold text-sm btn-3d flex items-center justify-center gap-1.5">
+        <span class="icon-3d-wrap w-4 h-4" data-icon3d="save"></span> Simpan Gambar QR (PNG)
       </button>
       <button onclick="copyAppLink()" class="px-4 py-3 rounded-2xl bg-amber-100 text-amber-800 font-bold text-sm btn-3d">
-        📋 Salin Link
+        Salin Link
       </button>
     </div>
   </div>
@@ -583,7 +650,9 @@
 <div id="modal-nurse" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
   <div class="bg-white rounded-3xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl border-4 border-purple-200">
     <div class="flex items-center justify-between border-b pb-3">
-      <h3 class="font-display font-bold text-xl text-purple-800">🩺 Panduan Perawat &amp; Catatan KIAN</h3>
+      <h3 class="font-display font-bold text-xl text-purple-800 flex items-center gap-2">
+        <span class="icon-3d-wrap w-6 h-6" data-icon3d="medical"></span> Panduan Perawat &amp; Catatan KIAN
+      </h3>
       <button onclick="closeNurseModal()" class="w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
     </div>
 
@@ -615,14 +684,351 @@
       </select>
       <textarea id="obs-notes" rows="2" placeholder="Respons verbal &amp; perilaku anak selama bermain..." class="w-full px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold"></textarea>
       <button onclick="copyObservationLog()" class="w-full py-3 rounded-2xl bg-purple-600 text-white font-display font-bold text-sm btn-3d">
-        📋 Salin Laporan Observasi ke Clipboard
+        Salin Laporan Observasi ke Clipboard
       </button>
     </div>
   </div>
 </div>
 
 <script>
-  // --- SOUND SYNTHESIZER (WEB AUDIO API - NO EXTERNAL MP3 NEEDED) ---
+  // =========================================================================
+  // 1. CUSTOM 3D GLOSSY CLAY-STYLE SVG ICON LIBRARY (ALL UI & GAME ICONS)
+  // =========================================================================
+  const ICONS_3D = {
+    star: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <radialGradient id="gStar" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFF59D"/>
+          <stop offset="45%" stop-color="#FACC15"/>
+          <stop offset="100%" stop-color="#EA580C"/>
+        </radialGradient>
+      </defs>
+      <path d="M32 6 L39.5 21.5 L56.5 24 L44 36 L47 53 L32 45 L17 53 L20 36 L7.5 24 L24.5 21.5 Z" fill="url(#gStar)" stroke="#FFFBEB" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="26" cy="20" rx="5" ry="2.5" transform="rotate(-25 26 20)" fill="#FFFFFF" opacity="0.75"/>
+    </svg>`,
+
+    home: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF6B8B"/>
+          <stop offset="100%" stop-color="#D90429"/>
+        </linearGradient>
+        <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB"/>
+          <stop offset="100%" stop-color="#FDE68A"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="28" width="36" height="28" rx="8" fill="url(#gWall)"/>
+      <path d="M8 31 L32 10 L56 31 Q52 36 47 33 L32 20 L17 33 Q12 36 8 31 Z" fill="url(#gRoof)"/>
+      <rect x="26" y="38" width="12" height="18" rx="6" fill="#0EA5E9"/>
+      <circle cx="35" cy="48" r="1.5" fill="#FACC15"/>
+    </svg>`,
+
+    heart: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <radialGradient id="gHeart" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFCCD5"/>
+          <stop offset="40%" stop-color="#FF4D6D"/>
+          <stop offset="100%" stop-color="#A4133C"/>
+        </radialGradient>
+      </defs>
+      <path d="M32 56 C14 43 6 32 6 21 C6 12 13 6 21 6 C26 6 30 9 32 13 C34 9 38 6 43 6 C51 6 58 12 58 21 C58 32 50 43 32 56 Z" fill="url(#gHeart)"/>
+      <ellipse cx="18" cy="17" rx="5" ry="3" transform="rotate(-30 18 17)" fill="#FFF" opacity="0.7"/>
+    </svg>`,
+
+    book: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <linearGradient id="gBook" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FDE047"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="10" width="44" height="46" rx="9" fill="url(#gBook)"/>
+      <rect x="14" y="12" width="36" height="38" rx="6" fill="#FFFBEB"/>
+      <path d="M32 12 L32 50" stroke="#F59E0B" stroke-width="2.5"/>
+      <circle cx="23" cy="26" r="4" fill="#38BDF8"/>
+      <polygon points="41,21 43,25 47,25 44,28 45,32 41,30 37,32 38,28 35,25 39,25" fill="#F43F5E"/>
+    </svg>`,
+
+    gamepad: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <linearGradient id="gPad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5EEAD4"/>
+          <stop offset="100%" stop-color="#0D9488"/>
+        </linearGradient>
+      </defs>
+      <rect x="6" y="18" width="52" height="30" rx="15" fill="url(#gPad)"/>
+      <rect x="17" y="27" width="4" height="12" rx="2" fill="#FFF"/>
+      <rect x="13" y="31" width="12" height="4" rx="2" fill="#FFF"/>
+      <circle cx="44" cy="29" r="3.2" fill="#FACC15"/>
+      <circle cx="50" cy="34" r="3.2" fill="#FF4D6D"/>
+      <circle cx="38" cy="34" r="3.2" fill="#38BDF8"/>
+    </svg>`,
+
+    balloon: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <radialGradient id="gBal" cx="35%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="#F5D0FE"/>
+          <stop offset="45%" stop-color="#C084FC"/>
+          <stop offset="100%" stop-color="#6B21A8"/>
+        </radialGradient>
+      </defs>
+      <path d="M32 47 Q35 53 30 59" fill="none" stroke="#E9D5FF" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="32" cy="26" rx="18" ry="21" fill="url(#gBal)"/>
+      <polygon points="29,46 35,46 32,50" fill="#7E22CE"/>
+      <ellipse cx="24" cy="18" rx="4.5" ry="2.5" transform="rotate(-30 24 18)" fill="#FFF" opacity="0.75"/>
+    </svg>`,
+
+    puzzle: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <linearGradient id="gPuz" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+      </defs>
+      <path d="M14 18 H26 A5 5 0 1 1 36 18 H48 V30 A5 5 0 1 1 48 40 V52 H14 V40 A5 5 0 1 0 14 30 Z" fill="url(#gPuz)" stroke="#E0F2FE" stroke-width="2"/>
+    </svg>`,
+
+    palette: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <linearGradient id="gPal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FDE68A"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 8 C16 8 6 19 6 33 C6 46 16 56 29 56 C33 56 36 53 36 49 C36 46 34 44 34 42 C34 39 36 37 40 37 H46 C53 37 58 32 58 25 C58 15 46 8 32 8 Z" fill="url(#gPal)"/>
+      <circle cx="20" cy="24" r="4" fill="#FF4D6D"/>
+      <circle cx="32" cy="18" r="4" fill="#38BDF8"/>
+      <circle cx="44" cy="23" r="4" fill="#4ADE80"/>
+      <circle cx="18" cy="36" r="4" fill="#A855F7"/>
+    </svg>`,
+
+    search: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <radialGradient id="gLens" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#E0F2FE"/>
+          <stop offset="100%" stop-color="#38BDF8"/>
+        </radialGradient>
+      </defs>
+      <rect x="38" y="38" width="18" height="8" rx="4" transform="rotate(45 45 45)" fill="#F59E0B"/>
+      <circle cx="28" cy="28" r="18" fill="url(#gLens)" stroke="#6366F1" stroke-width="5"/>
+      <ellipse cx="22" cy="21" rx="5" ry="2.5" transform="rotate(-35 22 21)" fill="#FFF" opacity="0.8"/>
+    </svg>`,
+
+    rocket: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <defs>
+        <linearGradient id="gRock" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#CBD5E1"/>
+        </linearGradient>
+      </defs>
+      <path d="M18 46 Q10 54 16 58 Q20 62 28 54 Z" fill="#F97316"/>
+      <path d="M16 38 L10 46 L20 46 Z" fill="#EF4444"/>
+      <path d="M36 54 L46 48 L38 40 Z" fill="#EF4444"/>
+      <path d="M52 12 C38 12 24 22 18 38 L26 46 C42 40 52 26 52 12 Z" fill="url(#gRock)"/>
+      <path d="M52 12 C45 12 39 14 35 17 L47 29 C50 25 52 19 52 12 Z" fill="#EF4444"/>
+      <circle cx="36" cy="28" r="5" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+    </svg>`,
+
+    qr: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <rect x="8" y="8" width="48" height="48" rx="12" fill="#0284C7"/>
+      <rect x="14" y="14" width="14" height="14" rx="3" fill="#FFF"/>
+      <rect x="36" y="14" width="14" height="14" rx="3" fill="#FFF"/>
+      <rect x="14" y="36" width="14" height="14" rx="3" fill="#FFF"/>
+      <rect x="36" y="36" width="6" height="6" rx="1.5" fill="#FACC15"/>
+      <rect x="44" y="44" width="6" height="6" rx="1.5" fill="#FACC15"/>
+    </svg>`,
+
+    medical: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <rect x="8" y="14" width="48" height="40" rx="12" fill="#A855F7"/>
+      <rect x="24" y="8" width="16" height="8" rx="4" fill="#7E22CE"/>
+      <rect x="28" y="23" width="8" height="22" rx="3" fill="#FFF"/>
+      <rect x="21" y="30" width="22" height="8" rx="3" fill="#FFF"/>
+    </svg>`,
+
+    sparkle: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <path d="M32 4 Q35 28 60 32 Q35 36 32 60 Q29 36 4 32 Q29 28 32 4 Z" fill="#FACC15"/>
+      <circle cx="32" cy="32" r="5" fill="#FFF"/>
+    </svg>`,
+
+    soundOn: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <path d="M12 24 H22 L36 12 V52 L22 40 H12 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M43 22 Q50 32 43 42" fill="none" stroke="#10B981" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M49 16 Q59 32 49 48" fill="none" stroke="#0EA5E9" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>`,
+
+    soundOff: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <path d="M12 24 H22 L36 12 V52 L22 40 H12 Z" fill="#94A3B8"/>
+      <line x1="43" y1="24" x2="55" y2="40" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+      <line x1="55" y1="24" x2="43" y2="40" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+    </svg>`,
+
+    back: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <circle cx="32" cy="32" r="26" fill="#F59E0B"/>
+      <path d="M36 20 L22 32 L36 44" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+
+    bulb: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <circle cx="32" cy="26" r="18" fill="#FACC15"/>
+      <rect x="24" y="42" width="16" height="10" rx="4" fill="#64748B"/>
+      <ellipse cx="26" cy="19" rx="4" ry="2.5" transform="rotate(-30 26 19)" fill="#FFF" opacity="0.8"/>
+    </svg>`,
+
+    refresh: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <path d="M48 24 A18 18 0 1 0 50 38" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="48,14 56,26 42,26" fill="#FFF"/>
+    </svg>`,
+
+    save: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <rect x="10" y="10" width="44" height="44" rx="10" fill="#10B981"/>
+      <rect x="18" y="10" width="28" height="16" rx="4" fill="#FFF"/>
+      <rect x="18" y="34" width="28" height="20" rx="4" fill="#D1FAE5"/>
+    </svg>`,
+
+    clock: `<svg viewBox="0 0 64 64" class="w-full h-full">
+      <circle cx="32" cy="32" r="26" fill="#38BDF8"/>
+      <circle cx="32" cy="32" r="20" fill="#FFF"/>
+      <path d="M32 20 V32 L40 36" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+    </svg>`
+  };
+
+  // 3D CLAY ANIMAL COMPANIONS
+  const PETS_3D = {
+    kiko: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs>
+        <radialGradient id="gBear" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FDE68A"/>
+          <stop offset="45%" stop-color="#D97706"/>
+          <stop offset="100%" stop-color="#78350F"/>
+        </radialGradient>
+      </defs>
+      <circle cx="20" cy="22" r="11" fill="url(#gBear)"/>
+      <circle cx="60" cy="22" r="11" fill="url(#gBear)"/>
+      <circle cx="20" cy="22" r="5.5" fill="#FDE68A"/>
+      <circle cx="60" cy="22" r="5.5" fill="#FDE68A"/>
+      <circle cx="40" cy="44" r="26" fill="url(#gBear)"/>
+      <ellipse cx="40" cy="51" rx="12" ry="9" fill="#FEF3C7"/>
+      <ellipse cx="40" cy="47" rx="5" ry="3.5" fill="#451A03"/>
+      <circle cx="31" cy="39" r="3.5" fill="#1E293B"/>
+      <circle cx="49" cy="39" r="3.5" fill="#1E293B"/>
+      <circle cx="32" cy="38" r="1.2" fill="#FFF"/>
+      <circle cx="50" cy="38" r="1.2" fill="#FFF"/>
+      <path d="M35 53 Q40 58 45 53" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+
+    lulu: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs>
+        <radialGradient id="gBun" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="65%" stop-color="#FCE7F3"/>
+          <stop offset="100%" stop-color="#F472B6"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="28" cy="20" rx="7" ry="17" transform="rotate(-10 28 20)" fill="url(#gBun)"/>
+      <ellipse cx="52" cy="20" rx="7" ry="17" transform="rotate(10 52 20)" fill="url(#gBun)"/>
+      <ellipse cx="28" cy="20" rx="3.5" ry="12" transform="rotate(-10 28 20)" fill="#F9A8D4"/>
+      <ellipse cx="52" cy="20" rx="3.5" ry="12" transform="rotate(10 52 20)" fill="#F9A8D4"/>
+      <circle cx="40" cy="48" r="24" fill="url(#gBun)"/>
+      <ellipse cx="27" cy="52" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.6"/>
+      <ellipse cx="53" cy="52" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.6"/>
+      <circle cx="32" cy="44" r="3.5" fill="#1E293B"/>
+      <circle cx="48" cy="44" r="3.5" fill="#1E293B"/>
+      <polygon points="37,50 43,50 40,54" fill="#EC4899"/>
+    </svg>`,
+
+    mochi: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs>
+        <radialGradient id="gCat" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FEF08A"/>
+          <stop offset="50%" stop-color="#FB923C"/>
+          <stop offset="100%" stop-color="#C2410C"/>
+        </radialGradient>
+      </defs>
+      <polygon points="16,36 20,12 36,26" fill="url(#gCat)"/>
+      <polygon points="64,36 60,12 44,26" fill="url(#gCat)"/>
+      <circle cx="40" cy="46" r="25" fill="url(#gCat)"/>
+      <circle cx="31" cy="43" r="3.5" fill="#1E293B"/>
+      <circle cx="49" cy="43" r="3.5" fill="#1E293B"/>
+      <polygon points="37,49 43,49 40,53" fill="#F43F5E"/>
+      <line x1="12" y1="47" x2="24" y2="48" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+      <line x1="56" y1="48" x2="68" y2="47" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+
+    pipi: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs>
+        <radialGradient id="gTur" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#A7F3D0"/>
+          <stop offset="55%" stop-color="#10B981"/>
+          <stop offset="100%" stop-color="#065F46"/>
+        </radialGradient>
+      </defs>
+      <circle cx="40" cy="44" r="25" fill="url(#gTur)"/>
+      <circle cx="31" cy="40" r="3.5" fill="#1E293B"/>
+      <circle cx="49" cy="40" r="3.5" fill="#1E293B"/>
+      <circle cx="32" cy="39" r="1.2" fill="#FFF"/>
+      <circle cx="50" cy="39" r="1.2" fill="#FFF"/>
+      <path d="M33 50 Q40 57 47 50" fill="none" stroke="#064E3B" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="40" cy="24" rx="10" ry="5" fill="#FACC15" opacity="0.85"/>
+    </svg>`
+  };
+
+  // 3D GLOSSY EMOTION SPHERES
+  const EMOTIONS_3D = {
+    happy: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs><radialGradient id="eHap" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#EA580C"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="34" fill="url(#eHap)"/>
+      <circle cx="29" cy="34" r="4.5" fill="#1E293B"/><circle cx="51" cy="34" r="4.5" fill="#1E293B"/>
+      <path d="M27 46 Q40 60 53 46 Z" fill="#DC2626"/>
+    </svg>`,
+    scared: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs><radialGradient id="eSca" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#F3E8FF"/><stop offset="45%" stop-color="#C084FC"/><stop offset="100%" stop-color="#6B21A8"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="34" fill="url(#eSca)"/>
+      <circle cx="29" cy="34" r="5" fill="#FFF"/><circle cx="29" cy="34" r="2.5" fill="#1E293B"/>
+      <circle cx="51" cy="34" r="5" fill="#FFF"/><circle cx="51" cy="34" r="2.5" fill="#1E293B"/>
+      <ellipse cx="40" cy="51" rx="7" ry="9" fill="#3B0764"/>
+    </svg>`,
+    sad: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs><radialGradient id="eSad" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="45%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0369A1"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="34" fill="url(#eSad)"/>
+      <circle cx="29" cy="35" r="4" fill="#1E293B"/><circle cx="51" cy="35" r="4" fill="#1E293B"/>
+      <path d="M29 54 Q40 44 51 54" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M55 41 Q59 49 55 53 Q51 49 55 41 Z" fill="#BAE6FD"/>
+    </svg>`,
+    bored: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs><radialGradient id="eBor" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#D1FAE5"/><stop offset="45%" stop-color="#34D399"/><stop offset="100%" stop-color="#047857"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="34" fill="url(#eBor)"/>
+      <line x1="24" y1="35" x2="34" y2="35" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="46" y1="35" x2="56" y2="35" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="40" cy="50" rx="6" ry="5" fill="#064E3B"/>
+    </svg>`,
+    angry: `<svg viewBox="0 0 80 80" class="w-full h-full">
+      <defs><radialGradient id="eAng" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#FFE4E6"/><stop offset="45%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="34" fill="url(#eAng)"/>
+      <line x1="24" y1="28" x2="34" y2="33" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="56" y1="28" x2="46" y2="33" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="29" cy="37" r="4" fill="#1E293B"/><circle cx="51" cy="37" r="4" fill="#1E293B"/>
+      <path d="M30 53 Q40 46 50 53" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    </svg>`
+  };
+
+  function hydrate3DIcons() {
+    document.querySelectorAll('[data-icon3d]').forEach(el => {
+      const key = el.getAttribute('data-icon3d');
+      if (ICONS_3D[key]) el.innerHTML = ICONS_3D[key];
+    });
+    document.querySelectorAll('[data-pet3d]').forEach(el => {
+      const key = el.getAttribute('data-pet3d');
+      if (PETS_3D[key]) el.innerHTML = PETS_3D[key];
+    });
+    document.querySelectorAll('[data-emotion3d]').forEach(el => {
+      const key = el.getAttribute('data-emotion3d');
+      if (EMOTIONS_3D[key]) el.innerHTML = EMOTIONS_3D[key];
+    });
+  }
+
+  // =========================================================================
+  // 2. SOUND SYNTHESIZER (WEB AUDIO API)
+  // =========================================================================
   let soundEnabled = true;
   let audioCtx = null;
 
@@ -634,7 +1040,7 @@
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-      gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime + delay);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -644,8 +1050,8 @@
   }
 
   function playPopSound() {
-    playTone(520, 0.09, 'triangle', 0);
-    playTone(780, 0.12, 'sine', 0.05);
+    playTone(540, 0.08, 'triangle', 0);
+    playTone(810, 0.11, 'sine', 0.04);
   }
 
   function playWinFanfare() {
@@ -657,11 +1063,14 @@
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
-    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+    const slot = document.getElementById('sound-icon-slot');
+    slot.innerHTML = soundEnabled ? ICONS_3D.soundOn : ICONS_3D.soundOff;
     if (soundEnabled) playPopSound();
   }
 
-  // --- APP STATE ---
+  // =========================================================================
+  // 3. APP STATE & 3D CHARACTER AVATARS
+  // =========================================================================
   const state = {
     hero: 'bimo',
     childName: '',
@@ -682,77 +1091,85 @@
     breathTimer: null
   };
 
-  const PETS = {
-    kiko: { name: 'Kiko Beruang', emoji: '🐻' },
-    lulu: { name: 'Lulu Kelinci', emoji: '🐰' },
-    mochi: { name: 'Mochi Kucing', emoji: '🐱' },
-    pipi: { name: 'Pipi Kura-kura', emoji: '🐢' }
+  const PET_NAMES = {
+    kiko: 'Kiko Beruang',
+    lulu: 'Lulu Kelinci',
+    mochi: 'Mochi Kucing',
+    pipi: 'Pipi Kura-kura'
   };
 
-  // --- 2.5D CHARACTER VECTOR AVATARS ---
   function getHeroSVG(heroType) {
     if (heroType === 'bina') {
       return `
-      <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+      <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-lg">
         <defs>
-          <radialGradient id="faceGradF" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#FFE6D5"/>
-            <stop offset="100%" stop-color="#F6BD9A"/>
+          <radialGradient id="faceGradF" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFF0E5"/>
+            <stop offset="55%" stop-color="#F8C4A4"/>
+            <stop offset="100%" stop-color="#E09F7D"/>
           </radialGradient>
-          <linearGradient id="hatGradF" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FF8FAB"/>
-            <stop offset="100%" stop-color="#FB6F92"/>
+          <radialGradient id="hatGradF" cx="35%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#FFB3C6"/>
+            <stop offset="50%" stop-color="#FF758F"/>
+            <stop offset="100%" stop-color="#C9184A"/>
+          </radialGradient>
+          <linearGradient id="bodyGradF" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
           </linearGradient>
         </defs>
         <circle cx="28" cy="78" r="16" fill="#4A2C2A"/>
         <circle cx="112" cy="78" r="16" fill="#4A2C2A"/>
-        <circle cx="33" cy="66" r="5" fill="#FFD166"/>
-        <circle cx="107" cy="66" r="5" fill="#FFD166"/>
-        <path d="M36 132 C36 105, 104 105, 104 132 Z" fill="#FFE066" stroke="#F59E0B" stroke-width="2"/>
-        <circle cx="70" cy="118" r="3" fill="#FF6B8B"/>
+        <circle cx="33" cy="66" r="5" fill="#FACC15"/>
+        <circle cx="107" cy="66" r="5" fill="#FACC15"/>
+        <path d="M36 132 C36 104, 104 104, 104 132 Z" fill="url(#bodyGradF)"/>
+        <circle cx="70" cy="118" r="3.5" fill="#FF4D6D"/>
         <circle cx="70" cy="72" r="34" fill="url(#faceGradF)"/>
         <ellipse cx="49" cy="79" rx="6" ry="3.5" fill="#FF8FA3" opacity="0.65"/>
         <ellipse cx="91" cy="79" rx="6" ry="3.5" fill="#FF8FA3" opacity="0.65"/>
-        <circle cx="57" cy="69" r="4.5" fill="#2D3748"/>
-        <circle cx="83" cy="69" r="4.5" fill="#2D3748"/>
-        <circle cx="58.5" cy="67.5" r="1.6" fill="#FFF"/>
-        <circle cx="84.5" cy="67.5" r="1.6" fill="#FFF"/>
-        <path d="M62 81 Q70 89 78 81" fill="none" stroke="#C94A4A" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="70" cy="20" r="9" fill="#FFD166"/>
+        <circle cx="57" cy="69" r="4.8" fill="#1E293B"/>
+        <circle cx="83" cy="69" r="4.8" fill="#1E293B"/>
+        <circle cx="58.5" cy="67.5" r="1.8" fill="#FFF"/>
+        <circle cx="84.5" cy="67.5" r="1.8" fill="#FFF"/>
+        <path d="M62 81 Q70 89 78 81" fill="none" stroke="#BE123C" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="70" cy="19" r="9.5" fill="#FACC15"/>
         <path d="M35 58 C35 28, 105 28, 105 58 Z" fill="url(#hatGradF)"/>
-        <rect x="33" y="50" width="74" height="12" rx="6" fill="#FF4D6D"/>
+        <rect x="33" y="50" width="74" height="12" rx="6" fill="#E11D48"/>
       </svg>`;
     }
     return `
-    <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+    <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-lg">
       <defs>
-        <radialGradient id="faceGradM" cx="45%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#FFE6D5"/>
-          <stop offset="100%" stop-color="#F6BD9A"/>
+        <radialGradient id="faceGradM" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFF0E5"/>
+          <stop offset="55%" stop-color="#F8C4A4"/>
+          <stop offset="100%" stop-color="#E09F7D"/>
         </radialGradient>
-        <linearGradient id="hatGradM" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#4ECDC4"/>
-          <stop offset="100%" stop-color="#2EC4B6"/>
+        <radialGradient id="hatGradM" cx="35%" cy="25%" r="75%">
+          <stop offset="0%" stop-color="#99F6E4"/>
+          <stop offset="50%" stop-color="#2DD4BF"/>
+          <stop offset="100%" stop-color="#0F766E"/>
+        </radialGradient>
+        <linearGradient id="bodyGradM" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FEF08A"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
         </linearGradient>
       </defs>
-      <path d="M36 132 C36 105, 104 105, 104 132 Z" fill="#FFE066" stroke="#F59E0B" stroke-width="2"/>
-      <polygon points="70,111 72,116 77,116 73,119 74,124 70,121 66,124 67,119 63,116 68,116" fill="#2EC4B6"/>
+      <path d="M36 132 C36 104, 104 104, 104 132 Z" fill="url(#bodyGradM)"/>
+      <polygon points="70,111 72,116 77,116 73,119 74,124 70,121 66,124 67,119 63,116 68,116" fill="#0D9488"/>
       <circle cx="70" cy="72" r="34" fill="url(#faceGradM)"/>
       <ellipse cx="49" cy="79" rx="5.5" ry="3" fill="#FF8FA3" opacity="0.5"/>
       <ellipse cx="91" cy="79" rx="5.5" ry="3" fill="#FF8FA3" opacity="0.5"/>
-      <circle cx="57" cy="69" r="4.5" fill="#2D3748"/>
-      <circle cx="83" cy="69" r="4.5" fill="#2D3748"/>
-      <circle cx="58.5" cy="67.5" r="1.6" fill="#FFF"/>
-      <circle cx="84.5" cy="67.5" r="1.6" fill="#FFF"/>
-      <path d="M61 81 Q70 90 79 81" fill="none" stroke="#C94A4A" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="70" cy="20" r="9" fill="#9BF6FF"/>
+      <circle cx="57" cy="69" r="4.8" fill="#1E293B"/>
+      <circle cx="83" cy="69" r="4.8" fill="#1E293B"/>
+      <circle cx="58.5" cy="67.5" r="1.8" fill="#FFF"/>
+      <circle cx="84.5" cy="67.5" r="1.8" fill="#FFF"/>
+      <path d="M61 81 Q70 90 79 81" fill="none" stroke="#BE123C" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="70" cy="19" r="9.5" fill="#7DD3FC"/>
       <path d="M35 58 C35 28, 105 28, 105 58 Z" fill="url(#hatGradM)"/>
-      <rect x="33" y="50" width="74" height="12" rx="6" fill="#1A936F"/>
+      <rect x="33" y="50" width="74" height="12" rx="6" fill="#0F766E"/>
     </svg>`;
   }
-
-  document.getElementById('avatar-preview-bimo').innerHTML = getHeroSVG('bimo');
-  document.getElementById('avatar-preview-bina').innerHTML = getHeroSVG('bina');
 
   function selectHero(type) {
     playPopSound();
@@ -795,13 +1212,12 @@
 
   function updatePersonalization() {
     const heroName = state.hero === 'bina' ? 'Bina' : 'Bimo';
-    const petObj = PETS[state.pet];
     document.getElementById('display-child-name').textContent = state.childName;
     document.getElementById('home-hero-art').innerHTML = getHeroSVG(state.hero);
-    document.getElementById('home-pet-emoji').textContent = petObj.emoji;
-    document.getElementById('home-pet-label').textContent = `Ditemani ${petObj.name}`;
+    document.getElementById('home-pet-art').innerHTML = PETS_3D[state.pet];
+    document.getElementById('home-pet-label').textContent = `Ditemani ${PET_NAMES[state.pet]}`;
     document.getElementById('card-story-title').textContent = `Cerita ${heroName}`;
-    document.getElementById('story-header-title').textContent = `📖 Petualangan ${heroName}`;
+    document.getElementById('story-header-title').textContent = `Petualangan ${heroName}`;
   }
 
   function addStar(amount = 1) {
@@ -825,15 +1241,16 @@
     }
   }
 
-  // --- EMOTION SCREEN ---
-  function chooseEmotion(label, emoji, reply) {
+  // =========================================================================
+  // 4. EMOTION SCREEN
+  // =========================================================================
+  function chooseEmotion(label, reply) {
     playPopSound();
     state.selectedEmotion = label;
     const heroName = state.hero === 'bina' ? 'Bina' : 'Bimo';
-    const petObj = PETS[state.pet];
     document.getElementById('emotion-followup').classList.remove('hidden');
     document.getElementById('emotion-avatar-box').innerHTML = getHeroSVG(state.hero);
-    document.getElementById('emotion-speaker').textContent = `Pesan dari ${heroName} & ${petObj.name}:`;
+    document.getElementById('emotion-speaker').textContent = `Pesan dari ${heroName} & ${PET_NAMES[state.pet]}:`;
     document.getElementById('emotion-reply-text').textContent = reply;
     addStar(1);
   }
@@ -845,19 +1262,21 @@
     el.classList.toggle('bg-slate-100');
   }
 
-  // --- STORYBOOK ---
+  // =========================================================================
+  // 5. 2.5D LAYERED DIORAMA STORYBOOK
+  // =========================================================================
   function getStoryPages() {
     const heroName = state.hero === 'bina' ? 'Bina' : 'Bimo';
-    const petObj = PETS[state.pet];
+    const petName = PET_NAMES[state.pet];
     return [
       {
         title: `1. Tiba di Ruang Bintang`,
-        text: `Hari ini ${heroName} datang ke Ruang Bintang bersama ${petObj.name} ${petObj.emoji}. Ruangannya penuh hiasan bintang berkilau dan pelangi di jendela.`,
+        text: `Hari ini ${heroName} datang ke Ruang Bintang bersama ${petName}. Ruangannya penuh hiasan bintang berkilau 2.5D dan pelangi cerah di jendela.`,
         scene: 'arrival'
       },
       {
         title: `2. Perasaan Berdebar Itu Wajar`,
-        text: `Saat melihat alat kesehatan, jantung ${heroName} berdegup kencang. "${heroName} boleh merasa takut kok," bisik ${petObj.name} lembut.`,
+        text: `Saat melihat alat kesehatan, jantung ${heroName} berdegup kencang. "${heroName} boleh merasa takut kok," bisik ${petName} lembut.`,
         scene: 'nervous'
       },
       {
@@ -873,43 +1292,104 @@
       },
       {
         title: `5. Kekuatan Bintang Bekerja`,
-        text: `Sambil bermain dan bercerita bersama ${petObj.name}, tetesan obat pahlawan bekerja perlahan. Ternyata tidak seseram yang dibayangkan!`,
+        text: `Sambil bermain dan bercerita bersama ${petName}, tetesan obat pahlawan bekerja perlahan. Ternyata tidak seseram yang dibayangkan!`,
         scene: 'healing'
       },
       {
         title: `6. Lencana Pahlawan Hari Ini`,
-        text: `Hore! Kegiatan hari ini selesai. ${heroName} dan ${petObj.name} mendapat Lencana Bintang karena sudah hebat mengenali perasaannya!`,
+        text: `Hore! Kegiatan hari ini selesai. ${heroName} dan ${petName} mendapat Lencana Bintang 3D karena sudah hebat mengenali perasaannya!`,
         scene: 'celebrate'
       }
     ];
   }
 
-  function renderStoryIllustration(sceneType) {
-    const heroSvg = getHeroSVG(state.hero);
-    const pet = PETS[state.pet];
-    const bgMap = {
-      arrival: 'from-sky-200 via-amber-100 to-yellow-50',
-      nervous: 'from-purple-200 via-pink-100 to-amber-50',
-      nurse: 'from-teal-200 via-sky-100 to-white',
-      choice: 'from-amber-200 via-orange-100 to-yellow-50',
-      healing: 'from-emerald-200 via-teal-100 to-sky-50',
-      celebrate: 'from-yellow-200 via-pink-100 to-purple-100'
-    };
-    const container = document.getElementById('story-scene-illustration');
-    container.className = `w-full h-56 sm:h-72 bg-gradient-to-b ${bgMap[sceneType]} relative flex items-center justify-center overflow-hidden border-b-4 border-amber-100`;
+  function draw25DSceneBackground(ctx, w, h, variant) {
+    // 1. Sky Backdrop with warm 2.5D gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    if (variant === 'space') {
+      sky.addColorStop(0, '#1E1B4B');
+      sky.addColorStop(0.55, '#4338CA');
+      sky.addColorStop(1, '#38BDF8');
+    } else if (variant === 'park') {
+      sky.addColorStop(0, '#38BDF8');
+      sky.addColorStop(0.55, '#BAE6FD');
+      sky.addColorStop(1, '#FEF08A');
+    } else if (variant === 'ocean') {
+      sky.addColorStop(0, '#0284C7');
+      sky.addColorStop(0.55, '#2DD4BF');
+      sky.addColorStop(1, '#FEF08A');
+    } else {
+      sky.addColorStop(0, '#7DD3FC');
+      sky.addColorStop(0.55, '#FEF9C3');
+      sky.addColorStop(1, '#FDE68A');
+    }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
 
-    container.innerHTML = `
-      <div class="absolute top-3 left-5 text-3xl animate-pulse">⭐</div>
-      <div class="absolute top-5 right-8 text-3xl">🌈</div>
-      <div class="absolute bottom-3 left-8 text-2xl">☁️</div>
-      <div class="absolute bottom-4 right-6 text-2xl">✨</div>
-      ${sceneType === 'nurse' ? '<div class="mr-3 text-6xl drop-shadow">👩‍⚕️</div>' : ''}
-      <div class="w-32 h-32 sm:w-40 sm:h-40 animate-float">${heroSvg}</div>
-      <div class="ml-2 flex flex-col items-center">
-        <span class="text-5xl sm:text-6xl drop-shadow-md">${pet.emoji}</span>
-        ${sceneType === 'celebrate' ? '<span class="mt-1 px-3 py-0.5 rounded-full bg-amber-400 text-white font-display font-bold text-xs shadow">🏅 PAHLAWAN!</span>' : ''}
-      </div>
-    `;
+    // 2. Fluffy 2.5D Layered Clouds with drop shadow
+    const drawCloud = (cx, cy, scale) => {
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24 * scale, 0, Math.PI * 2);
+      ctx.arc(cx + 22 * scale, cy - 6 * scale, 28 * scale, 0, Math.PI * 2);
+      ctx.arc(cx + 46 * scale, cy, 22 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    };
+    drawCloud(w * 0.14, h * 0.22, 0.9);
+    drawCloud(w * 0.72, h * 0.18, 1.05);
+
+    // 3. Rainbow Arch (2.5D extruded)
+    if (variant !== 'space') {
+      const rb = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#845EC2'];
+      rb.forEach((col, i) => {
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.78, w * 0.34 - i * 9, Math.PI, 0);
+        ctx.lineWidth = 9;
+        ctx.strokeStyle = col;
+        ctx.stroke();
+      });
+    }
+
+    // 4. Layered 2.5D Hills / Floor with top highlight & depth rim
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.14)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = -4;
+    ctx.fillStyle = variant === 'space' ? '#6366F1' : variant === 'ocean' ? '#FDE047' : '#86EFAC';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.25, h * 0.95, w * 0.45, h * 0.25, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = variant === 'space' ? '#818CF8' : variant === 'ocean' ? '#FACC15' : '#4ADE80';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.75, h * 0.96, w * 0.48, h * 0.26, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 5. 2.5D Extruded Stars & Floating Orbs
+    const draw3DStar = (sx, sy, r) => {
+      ctx.save();
+      ctx.shadowColor = 'rgba(234, 88, 12, 0.35)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        ctx.lineTo(Math.cos((18 + i * 72) / 180 * Math.PI) * r + sx, -Math.sin((18 + i * 72) / 180 * Math.PI) * r + sy);
+        ctx.lineTo(Math.cos((54 + i * 72) / 180 * Math.PI) * (r * 0.45) + sx, -Math.sin((54 + i * 72) / 180 * Math.PI) * (r * 0.45) + sy);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+    draw3DStar(w * 0.35, h * 0.24, 16);
+    draw3DStar(w * 0.62, h * 0.28, 13);
+    draw3DStar(w * 0.88, h * 0.35, 15);
   }
 
   function renderStoryPage() {
@@ -918,19 +1398,109 @@
     document.getElementById('story-page-indicator').textContent = `${state.storyPage + 1} / ${pages.length}`;
     document.getElementById('story-title').textContent = p.title;
     document.getElementById('story-text').textContent = p.text;
-    renderStoryIllustration(p.scene);
+
+    const canvas = document.getElementById('story-diorama-canvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    draw25DSceneBackground(ctx, w, h, p.scene === 'healing' ? 'space' : 'park');
+
+    // Draw 2.5D Isometric Stage Platform in Center
+    ctx.save();
+    ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.83, 175, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#F59E0B';
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw Hero & Pet in 2.5D Diorama
+    const drawHeroOnCanvas = (cx, cy) => {
+      const hatCol = state.hero === 'bina' ? '#FF4D6D' : '#14B8A6';
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.2)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 6;
+      // Body
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(cx, cy + 44, 34, Math.PI, 0);
+      ctx.fill();
+      // Face
+      ctx.fillStyle = '#F8C4A4';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 32, 0, Math.PI * 2);
+      ctx.fill();
+      // Beanie
+      ctx.fillStyle = hatCol;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 8, 33, Math.PI, 0);
+      ctx.fill();
+      // Pom-pom
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath();
+      ctx.arc(cx, cy - 46, 9, 0, Math.PI * 2);
+      ctx.fill();
+      // Eyes & smile
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath();
+      ctx.arc(cx - 11, cy - 2, 4, 0, Math.PI * 2);
+      ctx.arc(cx + 11, cy - 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#BE123C';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy + 6, 9, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    drawHeroOnCanvas(w * 0.44, h * 0.54);
+
+    // Draw 2.5D Pet Companion next to Hero
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.22)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 6;
+    const petColors = { kiko: '#D97706', lulu: '#F472B6', mochi: '#FB923C', pipi: '#10B981' };
+    ctx.fillStyle = petColors[state.pet];
+    ctx.beginPath();
+    ctx.arc(w * 0.59, h * 0.63, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFF';
+    ctx.beginPath();
+    ctx.arc(w * 0.57, h * 0.61, 3, 0, Math.PI * 2);
+    ctx.arc(w * 0.61, h * 0.61, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    if (p.scene === 'celebrate') {
+      ctx.fillStyle = '#F59E0B';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.37, h * 0.12, 200, 36, 18);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 18px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LENCANA PAHLAWAN 3D!', w * 0.5, h * 0.12 + 24);
+    }
 
     const interBox = document.getElementById('story-interactive-box');
     interBox.classList.toggle('hidden', !p.interactive);
 
     document.getElementById('btn-story-prev').disabled = state.storyPage === 0;
-    document.getElementById('btn-story-next').textContent = state.storyPage === pages.length - 1 ? '🎉 Selesai (+2 Bintang)' : 'Lanjut Petualangan ▶';
+    document.getElementById('btn-story-next').textContent = state.storyPage === pages.length - 1 ? 'Selesai (+2 Bintang)' : 'Lanjut Petualangan ▶';
   }
 
   function storyChoice(text) {
     playPopSound();
     const fb = document.getElementById('story-choice-feedback');
-    fb.textContent = `✨ Pilihan hebat! "${text}" membuat hati jauh lebih tenang.`;
+    fb.textContent = `Pilihan hebat! "${text}" membuat hati jauh lebih tenang.`;
     fb.classList.remove('hidden');
   }
 
@@ -948,7 +1518,9 @@
     renderStoryPage();
   }
 
-  // --- SWITCH 3 GAME TABS ---
+  // =========================================================================
+  // 6. SWITCH 3 GAME TABS
+  // =========================================================================
   function switchGameTab(tab) {
     playPopSound();
     document.getElementById('game-puzzle-view').classList.toggle('hidden', tab !== 'puzzle');
@@ -964,116 +1536,98 @@
     Object.keys(tabs).forEach(k => {
       const item = tabs[k];
       item.el.className = k === tab
-        ? `px-3.5 py-2 rounded-xl ${item.activeClass} font-display font-bold text-xs sm:text-sm transition whitespace-nowrap`
-        : 'px-3.5 py-2 rounded-xl text-slate-600 font-display font-bold text-xs sm:text-sm transition whitespace-nowrap';
+        ? `px-3.5 py-2 rounded-xl ${item.activeClass} font-display font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5`
+        : 'px-3.5 py-2 rounded-xl text-slate-600 font-display font-bold text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5';
     });
   }
 
-  // --- GAME A: ENHANCED 2.5D ILLUSTRATED PUZZLE ---
+  // =========================================================================
+  // 7. GAME A: 2.5D ILLUSTRATED PUZZLE
+  // =========================================================================
   function drawPuzzleScene(canvas, theme) {
     const ctx = canvas.getContext('2d');
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Rich Sky Gradient
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    if (theme === 'playground') {
-      sky.addColorStop(0, '#38BDF8');
-      sky.addColorStop(0.6, '#BAE6FD');
-      sky.addColorStop(1, '#FEF08A');
-    } else if (theme === 'clouds') {
-      sky.addColorStop(0, '#A855F7');
-      sky.addColorStop(0.5, '#F472B6');
-      sky.addColorStop(1, '#FDE68A');
-    } else if (theme === 'rocket') {
-      sky.addColorStop(0, '#0F172A');
-      sky.addColorStop(0.6, '#1E3A8A');
-      sky.addColorStop(1, '#3B82F6');
+    draw25DSceneBackground(ctx, w, h, theme === 'rocket' ? 'space' : theme === 'ocean' ? 'ocean' : 'park');
+
+    // 2.5D Castle / Rocket / Coral Landmark
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.22)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 6;
+
+    if (theme === 'rocket') {
+      // 2.5D Rocket Ship
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.68, h * 0.45, w * 0.11, h * 0.24, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.arc(w * 0.72, h * 0.26, w * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath();
+      ctx.arc(w * 0.68, h * 0.44, w * 0.05, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (theme === 'ocean') {
+      // 2.5D Pearl Shell & Coral
+      ctx.fillStyle = '#F472B6';
+      ctx.beginPath();
+      ctx.arc(w * 0.68, h * 0.64, w * 0.16, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#FFFBEB';
+      ctx.beginPath();
+      ctx.arc(w * 0.68, h * 0.61, w * 0.06, 0, Math.PI * 2);
+      ctx.fill();
     } else {
-      sky.addColorStop(0, '#0284C7');
-      sky.addColorStop(0.6, '#2DD4BF');
-      sky.addColorStop(1, '#FEF08A');
-    }
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
-
-    // Sun or Moon
-    ctx.fillStyle = theme === 'rocket' ? '#FEF08A' : '#FACC15';
-    ctx.beginPath();
-    ctx.arc(w * 0.82, h * 0.2, w * 0.11, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Rainbow Arc
-    if (theme === 'playground' || theme === 'clouds') {
-      const colors = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93'];
-      colors.forEach((c, i) => {
-        ctx.beginPath();
-        ctx.arc(w * 0.5, h * 0.72, w * (0.46 - i * 0.042), Math.PI, 0);
-        ctx.lineWidth = w * 0.042;
-        ctx.strokeStyle = c;
-        ctx.stroke();
-      });
+      // 2.5D Extruded Toy Castle Tower
+      ctx.fillStyle = '#FDE68A';
+      ctx.fillRect(w * 0.56, h * 0.44, w * 0.26, h * 0.34);
+      ctx.fillStyle = '#FF4D6D';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.53, h * 0.44);
+      ctx.lineTo(w * 0.69, h * 0.24);
+      ctx.lineTo(w * 0.85, h * 0.44);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#0284C7';
+      ctx.beginPath();
+      ctx.arc(w * 0.69, h * 0.78, w * 0.07, Math.PI, 0);
+      ctx.fill();
     }
 
-    // Hills / Cloud Base / Ocean Floor
-    ctx.fillStyle = theme === 'playground' ? '#4ADE80' : theme === 'ocean' ? '#FDE047' : '#FFFFFF';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.5, h * 0.94, w * 0.68, h * 0.24, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Cute Hero Character (Bimo / Bina)
+    // 2.5D Character Bimo / Bina in Foreground
     const hatColor = state.hero === 'bina' ? '#FF4D6D' : '#14B8A6';
-    // Pajama shirt
     ctx.fillStyle = '#FACC15';
     ctx.beginPath();
-    ctx.arc(w * 0.34, h * 0.84, w * 0.16, Math.PI, 0);
+    ctx.arc(w * 0.32, h * 0.84, w * 0.16, Math.PI, 0);
     ctx.fill();
 
-    // Head
-    ctx.fillStyle = '#FED7AA';
+    ctx.fillStyle = '#F8C4A4';
     ctx.beginPath();
-    ctx.arc(w * 0.34, h * 0.62, w * 0.14, 0, Math.PI * 2);
+    ctx.arc(w * 0.32, h * 0.62, w * 0.14, 0, Math.PI * 2);
     ctx.fill();
 
-    // Beanie hat
     ctx.fillStyle = hatColor;
     ctx.beginPath();
-    ctx.arc(w * 0.34, h * 0.58, w * 0.145, Math.PI, 0);
+    ctx.arc(w * 0.32, h * 0.58, w * 0.145, Math.PI, 0);
     ctx.fill();
 
-    // Eyes & Smile
     ctx.fillStyle = '#1E293B';
     ctx.beginPath();
-    ctx.arc(w * 0.29, h * 0.61, w * 0.018, 0, Math.PI * 2);
-    ctx.arc(w * 0.39, h * 0.61, w * 0.018, 0, Math.PI * 2);
+    ctx.arc(w * 0.27, h * 0.61, w * 0.018, 0, Math.PI * 2);
+    ctx.arc(w * 0.37, h * 0.61, w * 0.018, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = '#DC2626';
-    ctx.lineWidth = w * 0.015;
+    ctx.strokeStyle = '#BE123C';
+    ctx.lineWidth = w * 0.016;
     ctx.beginPath();
-    ctx.arc(w * 0.34, h * 0.63, w * 0.04, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.arc(w * 0.32, h * 0.63, w * 0.04, 0.1 * Math.PI, 0.9 * Math.PI);
     ctx.stroke();
-
-    // Rich Emojis for Fun Visual Landmarks
-    ctx.font = `${Math.floor(w * 0.25)}px serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(PETS[state.pet].emoji, w * 0.69, h * 0.66);
-
-    ctx.font = `${Math.floor(w * 0.16)}px serif`;
-    if (theme === 'rocket') {
-      ctx.fillText('🚀', w * 0.24, h * 0.24);
-      ctx.fillText('🪐', w * 0.56, h * 0.28);
-      ctx.fillText('⭐', w * 0.45, h * 0.15);
-    } else if (theme === 'ocean') {
-      ctx.fillText('🐠', w * 0.22, h * 0.26);
-      ctx.fillText('🐙', w * 0.55, h * 0.32);
-      ctx.fillText('🫧', w * 0.78, h * 0.42);
-    } else {
-      ctx.fillText('🎈', w * 0.2, h * 0.24);
-      ctx.fillText('⭐', w * 0.52, h * 0.2);
-    }
+    ctx.restore();
   }
 
   function initPuzzle() {
@@ -1117,7 +1671,7 @@
       const tileCanvas = document.createElement('canvas');
       tileCanvas.width = tileSize;
       tileCanvas.height = tileSize;
-      tileCanvas.className = 'puzzle-tile shadow-sm bg-white';
+      tileCanvas.className = 'puzzle-tile bg-white';
       if (state.puzzleSelectedIdx === slotIdx) tileCanvas.classList.add('selected');
 
       const srcCol = pieceIdx % n;
@@ -1129,6 +1683,10 @@
         srcCol * srcSize, srcRow * srcSize, srcSize, srcSize,
         0, 0, tileSize, tileSize
       );
+      // 2.5D Inner Bevel Rim
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(1.5, 1.5, tileSize - 3, tileSize - 3);
 
       tileCanvas.onclick = () => handleTileTap(slotIdx);
       board.appendChild(tileCanvas);
@@ -1175,12 +1733,14 @@
     }
   }
 
-  // --- GAME B: ENHANCED COLORING STUDIO ---
+  // =========================================================================
+  // 8. GAME B: 2.5D TAP-TO-FILL COLORING STUDIO
+  // =========================================================================
   const PALETTE_COLORS = [
     '#FF595E', '#FF9F1C', '#FFCA3A', '#8AC926',
     '#2EC4B6', '#3B82F6', '#845EC2', '#FF6B8B',
     '#F4A261', '#A3E635', '#38BDF8', '#F472B6',
-    '#A855F7', '#FDE047', '#94A3B8', '#FFFFFF'
+    '#A855F7', '#FDE047', '#CBD5E1', '#FFFFFF'
   ];
 
   function buildColorPalette() {
@@ -1188,8 +1748,8 @@
     container.innerHTML = '';
     PALETTE_COLORS.forEach(hex => {
       const btn = document.createElement('button');
-      btn.className = `w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-slate-300 transition ${state.selectedColor === hex ? 'swatch-active' : ''}`;
-      btn.style.backgroundColor = hex;
+      btn.className = `w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white shadow-md transition ${state.selectedColor === hex ? 'swatch-active' : ''}`;
+      btn.style.background = `radial-gradient(circle at 35% 30%, #FFFFFF88, ${hex} 65%)`;
       btn.onclick = () => {
         playPopSound();
         state.selectedColor = hex;
@@ -1207,37 +1767,37 @@
 
     const templates = {
       hero: `
-        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow">
+        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow-lg">
           <rect class="paintable" x="8" y="8" width="244" height="244" rx="28" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
-          <!-- Pajama Body -->
-          <path class="paintable" d="M65 245 C65 190, 195 190, 195 245 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
-          <polygon class="paintable" points="130,202 135,213 147,214 138,222 141,234 130,228 119,234 122,222 113,214 125,213" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
-          <!-- Face -->
+          <ellipse cx="130" cy="242" rx="72" ry="10" fill="#E2E8F0"/>
+          <path class="paintable" d="M65 242 C65 188, 195 188, 195 242 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
+          <polygon class="paintable" points="130,200 135,211 147,212 138,220 141,232 130,226 119,232 122,220 113,212 125,211" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
           <circle class="paintable" cx="130" cy="135" r="56" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
-          <!-- Hat -->
           <path class="paintable" d="M72 115 C72 60, 188 60, 188 115 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <rect class="paintable" x="68" y="102" width="124" height="20" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <circle class="paintable" cx="130" cy="48" r="15" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
-          <!-- Eyes & Smile -->
           <circle cx="108" cy="132" r="7" fill="#334155"/>
           <circle cx="152" cy="132" r="7" fill="#334155"/>
+          <circle cx="110" cy="130" r="2.5" fill="#FFF"/>
+          <circle cx="154" cy="130" r="2.5" fill="#FFF"/>
           <path d="M115 152 Q130 166 145 152" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
         </svg>`,
       bear: `
-        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow">
+        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow-lg">
           <rect class="paintable" x="8" y="8" width="244" height="244" rx="28" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
+          <ellipse cx="130" cy="236" rx="76" ry="10" fill="#E2E8F0"/>
           <circle class="paintable" cx="72" cy="72" r="30" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <circle class="paintable" cx="188" cy="72" r="30" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <circle class="paintable" cx="130" cy="135" r="74" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <ellipse class="paintable" cx="130" cy="155" rx="34" ry="25" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
-          <polygon class="paintable" points="105,215 130,225 155,215 155,242 130,232 105,242" fill="#FFFFFF" stroke="#334155" stroke-width="3.5"/>
+          <polygon class="paintable" points="105,213 130,223 155,213 155,240 130,230 105,240" fill="#FFFFFF" stroke="#334155" stroke-width="3.5"/>
           <circle cx="105" cy="122" r="7" fill="#334155"/>
           <circle cx="155" cy="122" r="7" fill="#334155"/>
           <ellipse class="paintable" cx="130" cy="146" rx="12" ry="8" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
           <path d="M118 162 Q130 174 142 162" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
         </svg>`,
       rocket: `
-        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow">
+        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow-lg">
           <rect class="paintable" x="8" y="8" width="244" height="244" rx="28" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <path class="paintable" d="M130 30 C165 75, 172 135, 162 185 L98 185 C88 135, 95 75, 130 30 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <path class="paintable" d="M130 30 C146 52, 154 70, 156 85 L104 85 C106 70, 114 52, 130 30 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
@@ -1247,7 +1807,7 @@
           <path class="paintable" d="M108 185 Q130 245 152 185 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
         </svg>`,
       rainbow: `
-        <svg id="coloring-svg-art" viewBox="0 0 260 240" class="w-full h-auto drop-shadow">
+        <svg id="coloring-svg-art" viewBox="0 0 260 240" class="w-full h-auto drop-shadow-lg">
           <rect class="paintable" x="8" y="8" width="244" height="224" rx="28" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <path class="paintable" d="M35 170 A95 95 0 0 1 225 170 L200 170 A70 70 0 0 0 60 170 Z" fill="#FFFFFF" stroke="#334155" stroke-width="3.5"/>
           <path class="paintable" d="M60 170 A70 70 0 0 1 200 170 L175 170 A45 45 0 0 0 85 170 Z" fill="#FFFFFF" stroke="#334155" stroke-width="3.5"/>
@@ -1257,7 +1817,7 @@
           <circle class="paintable" cx="130" cy="48" r="20" fill="#FFFFFF" stroke="#334155" stroke-width="3.5"/>
         </svg>`,
       castle: `
-        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow">
+        <svg id="coloring-svg-art" viewBox="0 0 260 260" class="w-full h-auto drop-shadow-lg">
           <rect class="paintable" x="8" y="8" width="244" height="244" rx="28" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <rect class="paintable" x="55" y="110" width="40" height="120" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
           <rect class="paintable" x="165" y="110" width="40" height="120" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
@@ -1297,65 +1857,162 @@
     img.onload = () => {
       ctx.drawImage(img, 0, 0, 520, 520);
       const a = document.createElement('a');
-      a.download = 'Karya-Mewarnai-BIMONA.png';
+      a.download = 'Karya-Mewarnai-25D-BIMONA.png';
       a.href = canvas.toDataURL('image/png');
       a.click();
     };
     img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
   }
 
-  // --- GAME C: MENCARI OBJEK TERSEMBUNYI (HIDDEN OBJECT GAME) ---
+  // =========================================================================
+  // 9. GAME C: 2.5D HIDDEN OBJECT ADVENTURE (CUSTOM 2.5D PROPS & DIORAMA BG)
+  // =========================================================================
+  const GAME_ASSETS_25D = {
+    star: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <path d="M32 6 L39.5 21.5 L56.5 24 L44 36 L47 53 L32 45 L17 53 L20 36 L7.5 24 L24.5 21.5 Z" fill="#FACC15" stroke="#FFFBEB" stroke-width="2.5"/>
+    </svg>`,
+    bear: PETS_3D.kiko,
+    balloon: ICONS_3D.balloon,
+    book: ICONS_3D.book,
+    medal: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <polygon points="22,6 32,26 16,26" fill="#3B82F6"/>
+      <polygon points="42,6 48,26 32,26" fill="#EF4444"/>
+      <circle cx="32" cy="40" r="18" fill="#FACC15" stroke="#EA580C" stroke-width="3"/>
+      <polygon points="32,28 35,35 43,36 37,41 39,49 32,45 25,49 27,41 21,36 29,35" fill="#FFF"/>
+    </svg>`,
+    butterfly: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <ellipse cx="20" cy="24" rx="13" ry="11" fill="#F472B6"/>
+      <ellipse cx="44" cy="24" rx="13" ry="11" fill="#F472B6"/>
+      <ellipse cx="22" cy="41" rx="10" ry="9" fill="#38BDF8"/>
+      <ellipse cx="42" cy="41" rx="10" ry="9" fill="#38BDF8"/>
+      <rect x="29" y="16" width="6" height="34" rx="3" fill="#4C1D95"/>
+    </svg>`,
+    ball: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <circle cx="32" cy="32" r="24" fill="#FFF"/>
+      <path d="M12 20 Q32 32 52 20" fill="none" stroke="#FF4D6D" stroke-width="8"/>
+      <path d="M12 44 Q32 32 52 44" fill="none" stroke="#38BDF8" stroke-width="8"/>
+      <circle cx="32" cy="32" r="24" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+    </svg>`,
+    icecream: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <polygon points="22,32 42,32 32,58" fill="#F59E0B"/>
+      <circle cx="32" cy="24" r="14" fill="#F472B6"/>
+      <circle cx="32" cy="11" r="4" fill="#EF4444"/>
+    </svg>`,
+    flower: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <circle cx="32" cy="14" r="8" fill="#FACC15"/><circle cx="32" cy="42" r="8" fill="#FACC15"/>
+      <circle cx="18" cy="28" r="8" fill="#FACC15"/><circle cx="46" cy="28" r="8" fill="#FACC15"/>
+      <circle cx="32" cy="28" r="10" fill="#92400E"/>
+      <rect x="30" y="46" width="4" height="14" fill="#16A34A"/>
+    </svg>`,
+    kite: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <polygon points="32,6 52,26 32,48 12,26" fill="#2DD4BF"/>
+      <polygon points="32,6 52,26 32,26" fill="#FACC15"/>
+      <path d="M32 48 Q38 55 28 60" fill="none" stroke="#F43F5E" stroke-width="3"/>
+    </svg>`,
+    rocket: ICONS_3D.rocket,
+    ufo: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <path d="M20 28 A12 12 0 0 1 44 28 Z" fill="#BAE6FD"/>
+      <ellipse cx="32" cy="34" rx="26" ry="10" fill="#A855F7"/>
+      <circle cx="18" cy="34" r="3" fill="#FACC15"/>
+      <circle cx="32" cy="36" r="3" fill="#FACC15"/>
+      <circle cx="46" cy="34" r="3" fill="#FACC15"/>
+    </svg>`,
+    planet: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <circle cx="32" cy="32" r="16" fill="#FB923C"/>
+      <ellipse cx="32" cy="32" rx="28" ry="8" transform="rotate(-20 32 32)" fill="none" stroke="#FDE047" stroke-width="5"/>
+    </svg>`,
+    comet: ICONS_3D.sparkle,
+    telescope: `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+      <rect x="12" y="22" width="40" height="12" rx="6" transform="rotate(-25 32 28)" fill="#38BDF8"/>
+      <line x1="32" y1="32" x2="22" y2="56" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="32" y1="32" x2="42" y2="56" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+    </svg>`
+  };
+
   const HIDDEN_SCENES = {
     starroom: {
-      bgClass: 'bg-gradient-to-b from-sky-200 via-amber-100 to-teal-100',
-      decor: [
-        { emoji: '🏥', x: 10, y: 16, size: 'text-5xl opacity-30' },
-        { emoji: '🪟', x: 75, y: 14, size: 'text-5xl opacity-35' },
-        { emoji: '🛏️', x: 42, y: 68, size: 'text-6xl opacity-35' },
-        { emoji: '☁️', x: 26, y: 12, size: 'text-4xl opacity-45' },
-        { emoji: '☁️', x: 60, y: 20, size: 'text-4xl opacity-45' }
-      ],
+      bgVariant: 'room',
       items: [
-        { id: 'star', name: 'Bintang Emas', emoji: '⭐', x: 18, y: 24 },
-        { id: 'bear', name: 'Boneka Beruang', emoji: '🧸', x: 48, y: 62 },
-        { id: 'balloon', name: 'Balon Merah', emoji: '🎈', x: 82, y: 28 },
-        { id: 'book', name: 'Buku Cerita', emoji: '📘', x: 24, y: 74 },
-        { id: 'medal', name: 'Medali Pahlawan', emoji: '🏅', x: 72, y: 70 }
+        { id: 'star', name: 'Bintang Emas', asset: 'star', x: 18, y: 24 },
+        { id: 'bear', name: 'Boneka Kiko', asset: 'bear', x: 48, y: 66 },
+        { id: 'balloon', name: 'Balon Ungu', asset: 'balloon', x: 82, y: 28 },
+        { id: 'book', name: 'Buku Cerita', asset: 'book', x: 24, y: 74 },
+        { id: 'medal', name: 'Medali Pahlawan', asset: 'medal', x: 74, y: 72 }
       ]
     },
     park: {
-      bgClass: 'bg-gradient-to-b from-cyan-200 via-emerald-100 to-lime-200',
-      decor: [
-        { emoji: '🌳', x: 12, y: 30, size: 'text-6xl opacity-40' },
-        { emoji: '🌳', x: 82, y: 32, size: 'text-6xl opacity-40' },
-        { emoji: '🌈', x: 46, y: 15, size: 'text-6xl opacity-45' },
-        { emoji: '🏕️', x: 50, y: 58, size: 'text-6xl opacity-35' }
-      ],
+      bgVariant: 'park',
       items: [
-        { id: 'butterfly', name: 'Kupu-kupu', emoji: '🦋', x: 22, y: 22 },
-        { id: 'ball', name: 'Bola Warna', emoji: '⚽', x: 35, y: 76 },
-        { id: 'icecream', name: 'Es Krim', emoji: '🍦', x: 76, y: 66 },
-        { id: 'flower', name: 'Bunga Matahari', emoji: '🌻', x: 15, y: 72 },
-        { id: 'kite', name: 'Layang-layang', emoji: '🪁', x: 68, y: 20 }
+        { id: 'butterfly', name: 'Kupu-kupu', asset: 'butterfly', x: 22, y: 24 },
+        { id: 'ball', name: 'Bola Warna', asset: 'ball', x: 36, y: 78 },
+        { id: 'icecream', name: 'Es Krim', asset: 'icecream', x: 76, y: 68 },
+        { id: 'flower', name: 'Bunga Matahari', asset: 'flower', x: 15, y: 72 },
+        { id: 'kite', name: 'Layang-layang', asset: 'kite', x: 72, y: 22 }
       ]
     },
     space: {
-      bgClass: 'bg-gradient-to-b from-indigo-950 via-purple-900 to-blue-900',
-      decor: [
-        { emoji: '🪐', x: 20, y: 22, size: 'text-6xl opacity-45' },
-        { emoji: '🌕', x: 78, y: 18, size: 'text-5xl opacity-45' },
-        { emoji: '✨', x: 48, y: 35, size: 'text-4xl opacity-40' },
-        { emoji: '✨', x: 65, y: 65, size: 'text-4xl opacity-40' }
-      ],
+      bgVariant: 'space',
       items: [
-        { id: 'rocket', name: 'Roket Cepat', emoji: '🚀', x: 45, y: 25 },
-        { id: 'ufo', name: 'Piring Terbang', emoji: '🛸', x: 75, y: 52 },
-        { id: 'astronaut', name: 'Astronot', emoji: '👨‍🚀', x: 24, y: 66 },
-        { id: 'comet', name: 'Bintang Jatuh', emoji: '🌠', x: 62, y: 24 },
-        { id: 'telescope', name: 'Teropong', emoji: '🔭', x: 52, y: 74 }
+        { id: 'rocket', name: 'Roket Cepat', asset: 'rocket', x: 46, y: 26 },
+        { id: 'ufo', name: 'Piring Terbang', asset: 'ufo', x: 76, y: 54 },
+        { id: 'planet', name: 'Planet Cincin', asset: 'planet', x: 22, y: 30 },
+        { id: 'comet', name: 'Cahaya Bintang', asset: 'comet', x: 66, y: 22 },
+        { id: 'telescope', name: 'Teropong', asset: 'telescope', x: 48, y: 76 }
       ]
     }
   };
+
+  function drawHidden25DBackdrop(variant) {
+    const canvas = document.getElementById('hidden-bg-canvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (variant === 'room') {
+      // 2.5D Isometric Cozy Star Room
+      const wall = ctx.createLinearGradient(0, 0, 0, h);
+      wall.addColorStop(0, '#E0F2FE');
+      wall.addColorStop(0.65, '#FEF9C3');
+      wall.addColorStop(1, '#FDE68A');
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, w, h);
+
+      // Floor 2.5D
+      ctx.fillStyle = '#FCD34D';
+      ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+      // Big 2.5D Window with Rainbow
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.12)';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.34, h * 0.1, w * 0.32, h * 0.36, 20);
+      ctx.fill();
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+      ctx.restore();
+
+      // 2.5D Bed & Rug
+      ctx.fillStyle = '#F472B6';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.84, 210, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.1, h * 0.52, 160, 80, 18);
+      ctx.fill();
+      ctx.fillStyle = '#5EEAD4';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.1, h * 0.58, 160, 52, 14);
+      ctx.fill();
+    } else {
+      draw25DSceneBackground(ctx, w, h, variant);
+    }
+  }
 
   function initHiddenGame() {
     const sceneKey = document.getElementById('hidden-scene-select').value;
@@ -1364,33 +2021,22 @@
     state.hiddenFoundIds = [];
     document.getElementById('hidden-win-banner').classList.add('hidden');
 
+    drawHidden25DBackdrop(scene.bgVariant);
     renderHiddenChecklist();
 
-    const board = document.getElementById('hidden-scene-board');
-    board.className = `relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-indigo-200 shadow-inner select-none ${scene.bgClass}`;
-    board.innerHTML = '';
+    const layer = document.getElementById('hidden-items-layer');
+    layer.innerHTML = '';
 
-    // Background Decorations
-    scene.decor.forEach(d => {
-      const span = document.createElement('span');
-      span.className = `absolute pointer-events-none ${d.size}`;
-      span.style.left = d.x + '%';
-      span.style.top = d.y + '%';
-      span.textContent = d.emoji;
-      board.appendChild(span);
-    });
-
-    // Interactive Hidden Objects
     scene.items.forEach(item => {
       const btn = document.createElement('button');
       btn.id = 'hidden-obj-' + item.id;
-      btn.className = 'hidden-obj-item absolute text-4xl sm:text-5xl drop-shadow-md p-1';
+      btn.className = 'hidden-obj-btn p-1';
       btn.style.left = item.x + '%';
       btn.style.top = item.y + '%';
-      btn.textContent = item.emoji;
+      btn.innerHTML = GAME_ASSETS_25D[item.asset];
       btn.title = item.name;
       btn.onclick = () => foundHiddenObject(item.id);
-      board.appendChild(btn);
+      layer.appendChild(btn);
     });
   }
 
@@ -1400,12 +2046,12 @@
     state.hiddenTargets.forEach(item => {
       const isFound = state.hiddenFoundIds.includes(item.id);
       const badge = document.createElement('div');
-      badge.className = `px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 transition ${
+      badge.className = `px-3 py-1.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition ${
         isFound
-          ? 'bg-emerald-200 text-emerald-900 line-through opacity-75'
-          : 'bg-white text-slate-700 shadow-sm border border-indigo-200'
+          ? 'bg-emerald-200 text-emerald-950 line-through opacity-75'
+          : 'bg-white text-slate-800 shadow-sm border border-indigo-200'
       }`;
-      badge.innerHTML = `<span>${isFound ? '✅' : item.emoji}</span> <span>${item.name}</span>`;
+      badge.innerHTML = `<span class="w-6 h-6 inline-flex items-center justify-center">${isFound ? ICONS_3D.star : GAME_ASSETS_25D[item.asset]}</span> <span>${item.name}</span>`;
       list.appendChild(badge);
     });
   }
@@ -1431,16 +2077,18 @@
     playPopSound();
     const el = document.getElementById('hidden-obj-' + remaining.id);
     if (el) {
-      el.style.transform = 'scale(1.45)';
-      el.style.filter = 'drop-shadow(0 0 14px #FACC15)';
+      el.style.transform = 'translate(-50%, -50%) scale(1.45)';
+      el.style.filter = 'drop-shadow(0 0 16px #FACC15)';
       setTimeout(() => {
-        el.style.transform = '';
+        el.style.transform = 'translate(-50%, -50%)';
         el.style.filter = '';
-      }, 1200);
+      }, 1300);
     }
   }
 
-  // --- POJOK TENANG ---
+  // =========================================================================
+  // 10. POJOK TENANG
+  // =========================================================================
   function toggleBreathing() {
     if (state.breathingActive) stopBreathing();
     else startBreathing();
@@ -1450,29 +2098,25 @@
     playPopSound();
     state.breathingActive = true;
     const btn = document.getElementById('btn-toggle-breath');
-    btn.textContent = '⏹ Selesai Relaksasi';
+    btn.textContent = 'Selesai Relaksasi';
     btn.classList.replace('from-teal-400', 'from-rose-400');
     btn.classList.replace('to-emerald-500', 'to-pink-500');
 
     const balloon = document.getElementById('magic-balloon');
     const text = document.getElementById('breath-instruction');
-    const emoji = document.getElementById('calm-center-emoji');
 
     const runCycle = () => {
       if (!state.breathingActive) return;
-      text.textContent = '🌬️ Tarik napas pelan lewat hidung... (4 detik)';
-      emoji.textContent = '😮';
+      text.textContent = 'Tarik napas pelan lewat hidung... (4 detik)';
       balloon.style.transform = 'scale(1.48)';
 
       state.breathTimer = setTimeout(() => {
         if (!state.breathingActive) return;
-        text.textContent = '✨ Tahan sebentar... (2 detik)';
-        emoji.textContent = '😌';
+        text.textContent = 'Tahan sebentar... (2 detik)';
 
         state.breathTimer = setTimeout(() => {
           if (!state.breathingActive) return;
-          text.textContent = '🍃 Hembuskan perlahan lewat mulut... (5 detik)';
-          emoji.textContent = '😊';
+          text.textContent = 'Hembuskan perlahan lewat mulut... (5 detik)';
           balloon.style.transform = 'scale(1.0)';
 
           state.breathTimer = setTimeout(() => {
@@ -1492,14 +2136,16 @@
     state.breathingActive = false;
     clearTimeout(state.breathTimer);
     const btn = document.getElementById('btn-toggle-breath');
-    btn.textContent = '▶ Mulai Latihan Napas';
+    btn.textContent = 'Mulai Latihan Napas';
     btn.classList.replace('from-rose-400', 'from-teal-400');
     btn.classList.replace('to-pink-500', 'to-emerald-500');
     document.getElementById('magic-balloon').style.transform = 'scale(1.0)';
     document.getElementById('breath-instruction').textContent = 'Bagus sekali! Tubuhmu terasa lebih tenang.';
   }
 
-  // --- QR BARCODE MODAL ---
+  // =========================================================================
+  // 11. QR BARCODE & KIAN NURSE MODAL
+  // =========================================================================
   function openQrModal() {
     playPopSound();
     const modal = document.getElementById('modal-qr');
@@ -1540,7 +2186,6 @@
     alert('Tautan aplikasi BIMONA berhasil disalin!');
   }
 
-  // --- NURSE / KIAN MODAL ---
   function openNurseModal() {
     playPopSound();
     const modal = document.getElementById('modal-nurse');
@@ -1560,7 +2205,7 @@
     const n = document.getElementById('obs-notes').value || '-';
     const report = `CATATAN OBSERVASI PENERAPAN APLIKASI BIMONA (KIAN)
 - Pasien: ${p}
-- Karakter/Pendamping: ${state.hero === 'bina' ? 'Bina' : 'Bimo'} & ${PETS[state.pet].name}
+- Karakter/Pendamping: ${state.hero === 'bina' ? 'Bina' : 'Bimo'} & ${PET_NAMES[state.pet]}
 - Tahapan Kemoterapi: ${s}
 - Emosi Dipilih: ${state.selectedEmotion || 'Belum dipilih'}
 - Tingkat Keterlibatan: ${e}
@@ -1569,6 +2214,11 @@
     navigator.clipboard.writeText(report);
     alert('Laporan observasi KIAN berhasil disalin! Silakan tempel (Paste) di dokumen Anda.');
   }
+
+  // INITIALIZE 3D ICONS & AVATARS ON LOAD
+  document.getElementById('avatar-preview-bimo').innerHTML = getHeroSVG('bimo');
+  document.getElementById('avatar-preview-bina').innerHTML = getHeroSVG('bina');
+  hydrate3DIcons();
 </script>
 </body>
 </html>

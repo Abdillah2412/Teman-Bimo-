@@ -1,21 +1,18 @@
-# 🌟 BIMONA — Aplikasi Media Digital Therapeutic Play
+# 🌟 BIMONA — Aplikasi Media Digital Therapeutic Play (3D & 2.5D Edition)
 
 **Judul KIAN:**  
 *Penerapan Aplikasi BIMONA sebagai Media Digital Therapeutic Play pada Anak Usia Sekolah yang Menjalani Kemoterapi.*
 
-## 📱 Fitur Utama BIMONA
-1. **Pilihan Karakter Bimo (Cowok) & Bina (Cewek) + 4 Sahabat Hewan** (*Kiko Beruang, Lulu Kelinci, Mochi Kucing, Pipi Kura-kura*).
-2. **Perasaanku:** Validasi emosi (*Senang, Takut, Sedih, Bosan, Marah*) beserta pilihan alasan klinis kemoterapi.
-3. **Cerita Bimo / Bina:** Cerita interaktif 6 halaman *"Petualangan di Ruang Bintang"*.
-4. **Permainan Seru (3 Mini-Game Lengkap):**
-   - **Susun Gambar (Puzzle 2×2 & 3×3):** 4 tema ilustrasi (*Taman Pelangi, Awan Balon, Roket Antariksa, Istana Bawah Laut*), penghitung langkah, tombol bantuan, serta efek suara ceria.
-   - **Mewarnai Ceria Satu Jari:** 5 gambar ilustrasi (*Karakter Bimo/Bina, Sahabat Beruang, Roket Bintang, Pelangi, Kastil Awan*), 16 pilihan warna, tombol *Batal*, dan tombol *Simpan Karya PNG*.
-   - **Cari Benda Ajaib (Hidden Object):** 3 lokasi petualangan (*Ruang Bintang, Taman Bermain, Luar Angkasa*) dengan daftar benda dan tombol petunjuk.
-5. **Pojok Tenang:** Latihan relaksasi *Napas Balon Pelangi Ajaib*.
-6. **QR Barcode & Formulir Observasi KIAN:** Pembuat kode QR otomatis untuk akses cepat di ruang perawatan serta catatan observasi perawat.
+## ✨ Pembaruan Visual 3D & 2.5D
+1. **Seluruh Ikon Menggunakan Ilustrasi 3D (*Glossy Clay-Style 3D Vectors*):**
+   - Seluruh ikon navigasi, kartu menu utama, 5 bola ekspresi emosi (*Senang, Takut, Sedih, Bosan, Marah*), serta 4 sahabat hewan (*Kiko Beruang, Lulu Kelinci, Mochi Kucing, Pipi Kura-kura*) digambar menggunakan ilustrasi 3D dengan efek cahaya, gradasi volumetrik, dan bayangan lembut tanpa emoji datar.
+2. **Latar Diorama & Aset Permainan Bergaya 2.5D (*Fun & Ceria*):**
+   - **Susun Gambar (Puzzle 2.5D):** 4 latar dunia 2.5D berlapis (*Taman Pelangi 2.5D, Istana Awan Balon, Petualangan Roket, Taman Bawah Laut*) dengan tepian keping *bevel* 2.5D.
+   - **Mewarnai Ceria 2.5D:** 5 template ilustrasi berbayang (*Karakter Bimo/Bina, Sahabat Beruang Kiko, Roket Bintang 2.5D, Pelangi & Awan Ceria, Kastil Awan Impian*) dengan 16 palet warna cerah dan fitur *Simpan Karya PNG*.
+   - **Cari Benda Ajaib 2.5D (*Hidden Object*):** 3 latar diorama 2.5D (*Ruang Bintang Ceria, Taman Bermain Pelangi, Petualangan Luar Angkasa*) berisi 15 aset objek vektor 2.5D yang tersembunyi.
+   - **Cerita Interaktif 2.5D:** Panggung diorama 2.5D 6 halaman yang menampilkan karakter Bimo/Bina dan hewan pendamping pilihan anak.
 
 ## 🚀 Cara Publish ke GitHub Pages
-1. Buat repository baru di GitHub bernama `bimona` (pilih **Public**).
-2. Unggah keempat file (`index.html`, `manifest.json`, `icon.svg`, `README.md`) lalu klik **Commit changes**.
-3. Buka **Settings -> Pages**, pilih Branch **`main`** (`/root`), lalu klik **Save**.
-4. Buka tautan publik yang muncul dan ketuk tombol **QR Barcode** di aplikasi untuk mengunduh kode QR siap cetak.
+1. Ekstrak file ZIP ini sehingga terlihat 4 file (`index.html`, `manifest.json`, `icon.svg`, `README.md`).
+2. Unggah keempat file ke repository GitHub bernama **`bimona`** (atau perbarui repository yang sudah ada dengan mengunggah ulang keempat file tersebut).
+3. Pastikan **Settings -> Pages** mengarah ke Branch **`main`** (`/root`).
