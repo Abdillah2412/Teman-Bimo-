@@ -1,32 +1,21 @@
-# 🌟 Teman Bimo — Aplikasi Media Digital Therapeutic Play
+# 🌟 BIMONA — Aplikasi Media Digital Therapeutic Play
 
 **Judul KIAN:**  
-*Penerapan Aplikasi Teman Bimo sebagai Media Digital Therapeutic Play pada Anak Usia Sekolah yang Menjalani Kemoterapi.*
+*Penerapan Aplikasi BIMONA sebagai Media Digital Therapeutic Play pada Anak Usia Sekolah yang Menjalani Kemoterapi.*
 
-## 📱 Fitur Utama
-1. **Pilihan Karakter Utama & Sahabat Hewan:** Mendukung karakter **Bimo (Cowok)** dan **Bina (Cewek)** ditemani 4 sahabat hewan (*Kiko Beruang, Lulu Kelinci, Mochi Kucing, Pipi Kura-kura*).
-2. **Perasaanku:** Validasi emosi (*Senang, Takut, Sedih, Bosan, Marah*) beserta pilihan pemicu klinis kemoterapi.
+## 📱 Fitur Utama BIMONA
+1. **Pilihan Karakter Bimo (Cowok) & Bina (Cewek) + 4 Sahabat Hewan** (*Kiko Beruang, Lulu Kelinci, Mochi Kucing, Pipi Kura-kura*).
+2. **Perasaanku:** Validasi emosi (*Senang, Takut, Sedih, Bosan, Marah*) beserta pilihan alasan klinis kemoterapi.
 3. **Cerita Bimo / Bina:** Cerita interaktif 6 halaman *"Petualangan di Ruang Bintang"*.
-4. **Permainan Seru:**
-   - **Susun Gambar (Puzzle 2×2 & 3×3):** Tanpa batas waktu agar bebas tekanan.
-   - **Mewarnai Ceria Satu Jari:** Dirancang ergonomis untuk anak yang terpasang infus di satu tangan.
+4. **Permainan Seru (3 Mini-Game Lengkap):**
+   - **Susun Gambar (Puzzle 2×2 & 3×3):** 4 tema ilustrasi (*Taman Pelangi, Awan Balon, Roket Antariksa, Istana Bawah Laut*), penghitung langkah, tombol bantuan, serta efek suara ceria.
+   - **Mewarnai Ceria Satu Jari:** 5 gambar ilustrasi (*Karakter Bimo/Bina, Sahabat Beruang, Roket Bintang, Pelangi, Kastil Awan*), 16 pilihan warna, tombol *Batal*, dan tombol *Simpan Karya PNG*.
+   - **Cari Benda Ajaib (Hidden Object):** 3 lokasi petualangan (*Ruang Bintang, Taman Bermain, Luar Angkasa*) dengan daftar benda dan tombol petunjuk.
 5. **Pojok Tenang:** Latihan relaksasi *Napas Balon Pelangi Ajaib*.
 6. **QR Barcode & Formulir Observasi KIAN:** Pembuat kode QR otomatis untuk akses cepat di ruang perawatan serta catatan observasi perawat.
 
----
-
-## 🚀 Cara Publish Gratis ke GitHub Pages (3 Menit)
-
-1. **Buat Akun / Login ke GitHub:** Buka [github.com](https://github.com) lalu klik tombol **`+` -> `New repository`**.
-2. **Beri Nama Repository:** Isi nama misalnya `teman-bimo`, pilih **Public**, lalu klik **Create repository**.
-3. **Upload Semua File di Paket ZIP Ini:**
-   - Klik **`uploading an existing file`**.
-   - Masukkan seluruh file (`index.html`, `manifest.json`, `icon.svg`, `README.md`) ke dalam repository tersebut, lalu klik **Commit changes**.
-4. **Aktifkan GitHub Pages:**
-   - Buka tab **Settings** di repository Anda -> pilih menu **Pages** di sisi kiri.
-   - Pada bagian **Branch**, ubah dari `None` menjadi **`main`** (folder `/root`), lalu klik **Save**.
-   - Tunggu sekitar 1 menit hingga muncul tautan publik Anda, misalnya:  
-     `https://username-anda.github.io/teman-bimo/`
-5. **Cetak QR Barcode Otomatis:**
-   - Buka tautan GitHub Pages tersebut lewat HP atau laptop.
-   - Klik tombol **QR Barcode** di pojok kanan atas aplikasi, lalu klik **Simpan Gambar QR (PNG)** untuk dicetak atau dilampirkan pada naskah KIAN.
+## 🚀 Cara Publish ke GitHub Pages
+1. Buat repository baru di GitHub bernama `bimona` (pilih **Public**).
+2. Unggah keempat file (`index.html`, `manifest.json`, `icon.svg`, `README.md`) lalu klik **Commit changes**.
+3. Buka **Settings -> Pages**, pilih Branch **`main`** (`/root`), lalu klik **Save**.
+4. Buka tautan publik yang muncul dan ketuk tombol **QR Barcode** di aplikasi untuk mengunduh kode QR siap cetak.
